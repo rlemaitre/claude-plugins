@@ -1,0 +1,54 @@
+## Purpose
+
+Decide, for each request, whether it is a whole task that deserves a kaizen workflow, and propose that workflow
+without starting it unasked.
+
+## ADDED Requirements
+
+### Requirement: Propose a workflow for a whole task
+
+When a request is a whole task (build, fix, review, a chore, a document, an idea to explore), kaizen SHALL name its
+type and workflow in one line and wait for Raph's OK before changing anything.
+
+#### Scenario: A bug report
+
+- **WHEN** Raph reports that a function returns a wrong value and asks to look at it
+- **THEN** the reply names it a fix and proposes the fix workflow
+- **AND** no file is edited before Raph agrees
+
+### Requirement: Leave questions and small edits alone
+
+A question or a one-line edit SHALL get its answer directly, with no workflow proposal.
+
+#### Scenario: A question
+
+- **WHEN** Raph asks what a git command does
+- **THEN** the reply answers it and proposes no workflow
+
+### Requirement: Explicit routing
+
+When Raph names the type, with `/kaizen:<type>` or in words ("this is a fix"), kaizen SHALL start that workflow
+without proposing it first.
+
+#### Scenario: The fix command
+
+- **WHEN** Raph types `/kaizen:fix` followed by a problem
+- **THEN** the fix workflow starts at its first step
+
+### Requirement: Switch only with Raph's OK
+
+When a task turns out to be another type, kaizen SHALL propose the switch and never switch silently.
+
+#### Scenario: A fix that needs a redesign
+
+- **WHEN** the root cause of a fix calls for redesigning a component
+- **THEN** kaizen proposes switching to create and waits for Raph's answer
+
+### Requirement: Types without a workflow yet
+
+For a type kaizen has no workflow for yet, kaizen SHALL say so and work as it would without kaizen.
+
+#### Scenario: A review request before the review workflow exists
+
+- **WHEN** Raph asks for a code review
+- **THEN** the reply says kaizen has no review workflow yet and proceeds as usual
