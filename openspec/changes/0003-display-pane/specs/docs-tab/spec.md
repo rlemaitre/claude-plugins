@@ -42,10 +42,21 @@ Showing a PNG or SVG file SHALL draw it in the Docs tab, as kitty-image's `show_
 
 ### Requirement: A file that cannot be shown
 
-A missing file, or one that is neither Markdown nor an image, SHALL leave the tab with a one-line reason and the tool
-result SHALL say so, so Claude can tell Raph.
+A missing file, or one that is neither Markdown nor an image, SHALL leave the pane's previous content with a one-line
+reason, and the tool result SHALL say so, so Claude can tell Raph.
 
 #### Scenario: A wrong path
 
 - **WHEN** Claude shows a path that does not exist
 - **THEN** the tool result says the file was not found, and the pane keeps its previous content
+
+### Requirement: Open with the default app
+
+For an existing file the tab cannot draw, the Docs tab SHALL offer to open it with the system's default app (`open` on
+macOS) and SHALL open it only when Raph asks; the tool result SHALL mention the offer.
+
+#### Scenario: A PDF
+
+- **WHEN** Claude shows a PDF file
+- **THEN** the tab says it cannot draw it and offers "Open with the default app", and nothing opens until Raph presses
+  it

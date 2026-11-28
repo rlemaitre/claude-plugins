@@ -24,10 +24,21 @@ file shows all its lines as added.
 - **WHEN** Raph chooses `a.ts` in the list
 - **THEN** the tab shows `a.ts`'s diff with its changed lines marked
 
+### Requirement: The commits the session made
+
+The Changes tab SHALL also list the commits created since the session started, on any branch, newest first; choosing
+one SHALL show its whole diff, file by file.
+
+#### Scenario: Two commits on a new branch
+
+- **GIVEN** the session switched to a new branch and committed twice
+- **WHEN** Raph opens the Changes tab
+- **THEN** both commits are listed with their messages, and choosing one shows the files it changed and their diffs
+
 ### Requirement: Outside git
 
 Outside a git repository, the Changes tab SHALL still list the files the session's edits and writes touched, and say
-that diffs need git.
+that diffs and commits need git.
 
 #### Scenario: A plain folder
 

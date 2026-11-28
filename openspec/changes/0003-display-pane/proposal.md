@@ -10,8 +10,9 @@ session: a pane with tabs. This change builds the pane with its first two tabs; 
 ## What Changes
 
 - A kaizen pane with tabs: Docs and Changes now, PR and Issue in change 0004.
-- Docs tab: a Markdown file drawn natively, with its PNG and SVG images and its Mermaid diagrams as pictures.
-- Changes tab: the files this session changed, and each one's diff.
+- Docs tab: a Markdown file drawn natively, with its PNG and SVG images and its Mermaid diagrams as pictures; a file
+  it cannot draw can be opened with the default app, on Raph's press.
+- Changes tab: the files this session changed and the commits it made, with their diffs.
 - One way to open it, for Raph and for Claude: `/kaizen show [file]` and a `show` tool.
 - kaizen's rules point to the pane instead of md-show and kitty-image; the design document's display section (6.3)
   says so. Uninstalling md-show and kitty-image stays in the roadmap's retirement plan.

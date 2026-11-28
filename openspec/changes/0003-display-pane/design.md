@@ -32,6 +32,12 @@ plan); following a document's links to other documents.
 - **Changed files** come from `tool.call` results for Edit, Write, MultiEdit and NotebookEdit (their `file_path`), and
   after each Bash call from `git status --porcelain` compared with its state at session start. Diffs come from
   `git diff HEAD -- <path>`, or the file as all-added lines when it is untracked.
+- **Files the tab cannot draw** get a `Button` "Open with the default app" whose press runs `$.process.run(['open',
+  path])`: Raph's press is the consent. The `show` tool's result names the offer so Claude can mention it.
+- **Session commits:** at `session.start` the mod records the start time; the Commits list is
+  `git log --all --since=<start> --format=%h%x09%s` in the session's repo, refreshed when the tab is drawn. Choosing a
+  commit draws `git show --format= <hash>` as one diff per file. A session that runs in several repos lists the repo
+  it started in.
 - **Rules:** `core.md`'s "Documents and images" section says to show documents and images with kaizen's `show` tool
   instead of md-show and kitty-image.
 

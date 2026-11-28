@@ -11,14 +11,16 @@
 
 - [ ] 2.1 Write tests: a Markdown file draws as `Markdown` with its path; a PNG link draws as `Image`; a Mermaid block
   and an SVG convert to PNG (stubbed `process.run`), and fall back to source or alt text when conversion fails; a
-  missing file gives a one-line reason and a tool result saying not found; and verify they fail
+  missing file gives a one-line reason and a tool result saying not found; a PDF shows the "Open with the default
+  app" button, runs `open` only when pressed, and the tool result mentions it; and verify they fail
 - [ ] 2.2 Implement the Docs tab and verify the tests pass
 
 ## 3. Changes tab
 
 - [ ] 3.1 Write tests: an Edit and a Write add their files, newest first; a Bash call that changes a tracked file adds
   it; choosing a file draws its `git diff HEAD` as a diff; an untracked file draws as all-added; outside git the list
-  stays and says diffs need git; and verify they fail
+  stays and says diffs and commits need git; commits made since the session started, on any branch, are listed newest
+  first and choosing one draws its diff per file; and verify they fail
 - [ ] 3.2 Implement the Changes tab and verify the tests pass
 
 ## 4. Rules, design and version
@@ -30,8 +32,8 @@
 ## 5. This Mac
 
 - [ ] 5.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify: Claude shows a plan with a Mermaid
-  diagram and an image in the Docs tab; after a few edits, the Changes tab lists the files and shows a diff; record it
-  in the design document's section 11
+  diagram and an image in the Docs tab; after a few edits and a commit, the Changes tab lists the files and the commit
+  and shows their diffs; a PDF offers to open in the default app; record it in the design document's section 11
 
 ## Workflow follow-up
 
