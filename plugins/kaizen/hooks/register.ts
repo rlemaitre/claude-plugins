@@ -20,7 +20,7 @@ export const register: Register = on => {
     if (sub === 'doctor') return { text: await doctorReport($) }
     if (sub === 'show') {
       const file = e.args.trim().slice('show'.length).trim()
-      if (file) return { text: await showPath($, file) }
+      if (file) return { text: (await showPath($, file)).text }
       await openPane($)
       return { text: 'kaizen pane opened.' }
     }

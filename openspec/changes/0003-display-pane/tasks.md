@@ -9,11 +9,11 @@
 
 ## 2. Docs tab
 
-- [ ] 2.1 Write tests: a Markdown file draws as `Markdown` with its path; a PNG link draws as `Image`; a Mermaid block
+- [x] 2.1 Write tests: a Markdown file draws as `Markdown` with its path; a PNG link draws as `Image`; a Mermaid block
   and an SVG convert to PNG (stubbed `process.run`), and fall back to source or alt text when conversion fails; a
   missing file gives a one-line reason and a tool result saying not found; a PDF shows the "Open with the default
   app" button, runs `open` only when pressed, and the tool result mentions it; and verify they fail
-- [ ] 2.2 Implement the Docs tab and verify the tests pass
+- [x] 2.2 Implement the Docs tab and verify the tests pass
 
 ## 3. Changes tab
 

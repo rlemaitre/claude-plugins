@@ -1,5 +1,7 @@
 import type { EngineInterface, On, RenderElement, RenderInput } from 'claude-code'
 
+import { kindOf, renderDoc } from './docs'
+
 export const PANE = 'kaizen'
 export const SHOW_TOOL = 'mcp__kaizen__show'
 
@@ -28,11 +30,22 @@ const TABS: { id: Tab; label: string; hotkey: string }[] = [
 let tab: Tab = 'docs'
 let docPath: string | undefined
 
-export async function showPath($: EngineInterface, path: string): Promise<string> {
+export type Shown = { text: string; isError?: true }
+
+export async function showPath($: EngineInterface, path: string): Promise<Shown> {
+  const stat = await $.fs.stat(path).catch(() => undefined)
+  if (stat?.kind !== 'file') return { text: `kaizen show: ${path} not found.`, isError: true }
   docPath = path
   tab = 'docs'
   await openPane($)
-  return `Showing ${path} in the kaizen pane.`
+  if (kindOf(path) === 'other') {
+    return {
+      text:
+        `kaizen can't draw ${path}: the Docs tab offers to open it with the default app. ` +
+        'Ask Raph whether he wants that; it opens only when he presses the button.',
+    }
+  }
+  return { text: `Showing ${path} in the kaizen pane.` }
 }
 
 export async function openPane($: EngineInterface): Promise<void> {
@@ -60,22 +73,46 @@ function tabRow($: EngineInterface, e: RenderInput): RenderElement {
   })
 }
 
-function body($: EngineInterface, e: RenderInput): RenderElement {
+async function docsTab($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
+  const { Button, Text } = $.ui.resolve(e)
+  if (docPath === undefined) return [Text({ dimColor: true, children: ['No document shown yet.'] })]
+  const path = docPath
+  const head = Text({ dimColor: true, children: [path] })
+  if (kindOf(path) === 'other') {
+    const open = Button({
+      key: 'open-default',
+      label: 'Open with the default app',
+      hotkey: 'o',
+      onPress: () => void $.process.run(['open', path]),
+    })
+    return [head, Text({ children: ["kaizen can't draw this file."] }), open]
+  }
+  try {
+    return [head, ...(await renderDoc($, e, path, columns))]
+  } catch {
+    return [head, Text({ children: ['This file can no longer be read.'] })]
+  }
+}
+
+async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
   const { Text } = $.ui.resolve(e)
-  return tab === 'docs'
-    ? Text({ dimColor: true, children: ['No document shown yet.'] })
-    : Text({ dimColor: true, children: ['No changes yet.'] })
+  return tab === 'docs' ? docsTab($, e, columns) : [Text({ dimColor: true, children: ['No changes yet.'] })]
 }
 
 export function registerPane(on: On): void {
   on('tool.call', { tool: SHOW_TOOL }, async ($, e) => {
     const path = (e.input as { path?: unknown }).path
     if (typeof path !== 'string' || !path.startsWith('/')) return { deny: 'kaizen show: pass an absolute path' }
-    return { result: await showPath($, path) }
+    const shown = await showPath($, path)
+    return shown.isError ? { deny: shown.text } : { result: shown.text }
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text } = $.ui.resolve(e)
-    return Box({ flexDirection: 'column', children: [tabRow($, e), Text({ children: [' '] }), body($, e)] })
+    const columns = (e.props as { bodyColumns?: number }).bodyColumns ?? 80
+    return Box({
+      flexDirection: 'column',
+      children: [tabRow($, e), Text({ children: [' '] }), ...(await body($, e, columns))],
+    })
   })
 }
