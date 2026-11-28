@@ -37,9 +37,11 @@ installed by the dotfiles. See proposal.md for the why.
   - `kaizen-change-id <slug>`: prints the next `NNNN-<slug>` per `specs/change-ids`, from the change folders of the
     root `kaizen-openspec` resolves (`changes/` and `changes/archive/`, whose names carry a `YYYY-MM-DD-` prefix).
   - `kaizen-openspec <args…>`: runs `openspec` per `specs/spec-stores`. Resolution: the repo root has `openspec/` →
-    `openspec <args…>`; else the repo's parent folder has `02_notes/openspec/` → `openspec <args…> --store
-    <parent folder name>`; else it exits 3 with a message that the project has no OpenSpec root, which the skill turns
-    into the question to Raph. It also prints the resolved root with `--root`, for `kaizen-change-id`.
+    `openspec <args…>`; else the repo's parent folder has the store `02_notes/openspec/` (as `openspec store setup` lays
+    it out, its root is the inner `02_notes/openspec/openspec/`) → `openspec <args…> --store <parent folder name>`; the
+    repo is found through git's common directory, so a worktree resolves to its main repo; else it exits 3 with a
+    message that the project has no OpenSpec root, which the skill turns into the question to Raph. It also prints the
+    resolved root with `--root`, for `kaizen-change-id`.
   Bash over a mod tool: these are called from the model's Bash, need no state, and stay testable with plain fixtures.
 - **The Fix workflow records its work as a change** when the fix is more than a one-line edit: `kaizen-change-id` for
   the id, `kaizen-openspec new change <id>`, a `proposal.md` (the problem and the chosen option), a delta when

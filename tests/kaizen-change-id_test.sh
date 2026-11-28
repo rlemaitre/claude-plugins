@@ -31,4 +31,10 @@ same "a slug that is not kebab-case is refused" "exit=2" "$(tail -1 <<<"$out")"
 same "works under macOS bash 3.2" "0003-e
 exit=0" "$(cd "$R" && PATH="$(dirname "$BIN"):$PATH" /bin/bash "$BIN" e 2>&1; echo "exit=$?")"
 
+# Store mode: the changes live in 02_notes/openspec/openspec/changes/.
+S="$TMP/acme"; mkdir -p "$S/repo" "$S/02_notes/openspec/openspec/changes/archive" "$S/02_notes/openspec/openspec/changes/0001-x"
+git -C "$S/repo" init -q
+same "in store mode, numbers continue from the store's changes" "0002-y
+exit=0" "$(cd "$S/repo" && PATH="$(dirname "$BIN"):$PATH" "$BIN" y 2>&1; echo "exit=$?")"
+
 exit "$failures"

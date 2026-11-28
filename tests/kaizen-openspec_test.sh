@@ -27,11 +27,17 @@ exit=0" "$(run "$TMP/inrepo/repo/src" --root)"
 same "works under macOS bash 3.2" "openspec list
 exit=0" "$(cd "$TMP/inrepo/repo" && PATH="$TMP/fake:$PATH" /bin/bash "$BIN" list 2>&1; echo "exit=$?")"
 
-make_project acme; mkdir -p "$TMP/acme/02_notes/openspec"
+# A store as `openspec store setup --path 02_notes/openspec` lays it out: its root is the inner openspec/.
+make_project acme; mkdir -p "$TMP/acme/02_notes/openspec/openspec/changes" "$TMP/acme/02_notes/openspec/.openspec-store"
 same "no openspec/ but a project store adds --store <project>" "openspec new change 0001-a --store acme
 exit=0" "$(run "$TMP/acme/repo/src" new change 0001-a)"
-same "--root prints the project store" "$TMP/acme/02_notes/openspec
+same "--root prints the project store's inner openspec/" "$TMP/acme/02_notes/openspec/openspec
 exit=0" "$(run "$TMP/acme/repo" --root)"
+
+git -C "$TMP/acme/repo" -c user.name=t -c user.email=t@e commit -q --allow-empty -m init
+git -C "$TMP/acme/repo" worktree add -q "$TMP/acme/repo/.claude/worktrees/x" 2>/dev/null
+same "a worktree of a store project still finds the store" "openspec list --store acme
+exit=0" "$(run "$TMP/acme/repo/.claude/worktrees/x" list)"
 
 make_project bare
 out="$(run "$TMP/bare/repo" list)"
