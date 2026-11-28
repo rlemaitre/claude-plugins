@@ -2,6 +2,7 @@ import type { EngineInterface, On, RenderElement, RenderInput } from 'claude-cod
 
 import { renderChanges, trackCall } from './changes'
 import { kindOf, renderDoc } from './docs'
+import { refreshIssue, renderIssue } from './issue'
 import { refreshPr, renderPr } from './pr'
 
 export const PANE = 'kaizen'
@@ -21,12 +22,13 @@ export const SHOW_SPEC = {
   isDeferred: false,
 } as const
 
-export type Tab = 'docs' | 'changes' | 'pr'
+export type Tab = 'docs' | 'changes' | 'pr' | 'issue'
 
 const TABS: { id: Tab; label: string; hotkey: string }[] = [
   { id: 'docs', label: 'Docs', hotkey: '1' },
   { id: 'changes', label: 'Changes', hotkey: '2' },
   { id: 'pr', label: 'PR', hotkey: '3' },
+  { id: 'issue', label: 'Issue', hotkey: '4' },
 ]
 
 // What the pane shows, kept for the session: reopening it shows the same tab and document.
@@ -118,7 +120,8 @@ function refreshButton($: EngineInterface, e: RenderInput, refresh: () => void):
 async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
   if (tab === 'docs') return docsTab($, e, columns)
   if (tab === 'changes') return renderChanges($, e)
-  return [refreshButton($, e, refreshPr), ...(await renderPr($, e))]
+  if (tab === 'pr') return [refreshButton($, e, refreshPr), ...(await renderPr($, e))]
+  return [refreshButton($, e, refreshIssue), ...(await renderIssue($, e))]
 }
 
 export function registerPane(on: On): void {

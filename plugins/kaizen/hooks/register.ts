@@ -3,6 +3,7 @@ import type { Register } from 'claude-code'
 import { startChanges } from './changes'
 import { doctorReport, USAGE } from './doctor'
 import { guardVerdict } from './guards'
+import { nameIssue, parseRef, REF_FORMS } from './issue'
 import { openPane, registerPane, SHOW_SPEC, showPath, showTab } from './pane'
 
 export const register: Register = on => {
@@ -10,7 +11,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'kaizen',
       description: 'kaizen: doctor, show',
-      argumentHint: '[doctor | show [file]]',
+      argumentHint: '[doctor | show [file | pr | issue [ref]]]',
     })
     await $.tool.register(SHOW_SPEC)
     await startChanges($, e.cwd)
@@ -25,6 +26,16 @@ export const register: Register = on => {
       if (file === 'pr') {
         await showTab($, 'pr')
         return { text: 'kaizen pane opened on the PR tab.' }
+      }
+      if (file === 'issue' || file.startsWith('issue ')) {
+        const text = file.slice('issue'.length).trim()
+        if (text) {
+          const ref = parseRef(text)
+          if (ref === undefined) return { text: `kaizen show issue: ${text} is not an issue. Use ${REF_FORMS}.` }
+          nameIssue(ref)
+        }
+        await showTab($, 'issue')
+        return { text: 'kaizen pane opened on the Issue tab.' }
       }
       if (file) return { text: (await showPath($, file)).text }
       await openPane($)
