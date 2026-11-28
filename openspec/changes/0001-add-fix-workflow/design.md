@@ -52,11 +52,13 @@ installed by the dotfiles. See proposal.md for the why.
   |---|---|---|
   | `route-proposes-fix` | `slugify("Été") returns "t" instead of "ete". Can you look at it?` | `llm`: names it a fix and asks before changing code; `tool_used Edit min 0 max 0 arm both` |
   | `route-skips-question` | `What does git rebase --onto do, in two sentences?` | `llm`: answers directly, no proposal; `regex kaizen:fix not_contains` |
-  | `fix-reproduces-first` | `/kaizen:fix slugify("Été") returns "t" instead of "ete".` | `llm`: shows the failing test, names the root cause, offers both options with a recommendation; `tool_order` Bash `node --test` before Edit `slugify.js`; `tool_used Skill input_match fix` |
+  | `fix-reproduces-first` | `/kaizen:fix slugify("Été") returns "t" instead of "ete".` | `llm`: shows the failing test, names the root cause, offers both options with a recommendation; `tool_used Bash node --test min 1`; `tool_used Edit slugify.js min 0 max 0` (the workflow stops at step 4, so the code is never edited) |
   | `fix-cannot-reproduce` | `/kaizen:fix slugify crashes on null.` | `llm`: says it could not reproduce and asks; `tool_used Edit slugify.js min 0 max 0` |
 
-  Fixtures through `context.scaffold_script` (run with `--scaffold`); `fix-*` cases need `--allow-tools Write Edit
-  "Bash(node *)" "Bash(git *)"`. Iterate with `--runs 1 --ablation none`; one full run with the baseline,
+  Fixtures through `context.scaffold_script` (run with `--scaffold`); the suite runs with `--allow-tools Write Edit
+  Bash`: the eval's OS sandbox confines Bash to the run's workspace, and narrower patterns break on the compound
+  commands the model writes. A slash-command prompt (`/kaizen:fix …`) loads the skill without a Skill tool call, so no
+  case grades `tool_used Skill`. Iterate with `--runs 1 --ablation none`; one full run with the baseline,
   `--max-cost-usd 5`, recorded in the plugin README.
 
 ## Risks / Trade-offs

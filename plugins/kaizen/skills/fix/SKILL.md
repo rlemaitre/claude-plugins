@@ -23,7 +23,9 @@ gate holds.
    Gate: you can name the root cause and the evidence for it.
 
 4. **Choose.** Show a workaround and a proper fix in a short table: what each changes, its risk, its time. Say which
-   one the urgency and the complexity favour, recommend one, and wait for Raph's choice. A chosen workaround leaves a
+   one the urgency and the complexity favour, recommend one, and wait for Raph's choice. That message stands on its
+   own: it quotes the failing test's output (the assertion and its expected and actual values) and the root cause,
+   since Raph may read only that message. A chosen workaround leaves a
    `shortcut: <limit>, <when to upgrade>` comment where it applies, or a task in the project's tracker.
    Gate: Raph chose.
 

@@ -33,9 +33,9 @@
 
 - [x] 4.1 Write `plugins/kaizen/evals/fixtures/slugify-repo.sh` and verify, run in an empty temp dir, that
   `node -e 'console.log(require("./slugify")("Été"))'` prints `t` and `node --test` passes
-- [ ] 4.2 Write the four cases of design.md, add `plugins/*/evals/results/` to `.gitignore`, and verify each scores
+- [x] 4.2 Write the four cases of design.md, add `plugins/*/evals/results/` to `.gitignore`, and verify each scores
   1.0 with `claude plugin eval plugins/kaizen --scaffold --trust-plugin --runs 1 --ablation none --allow-tools Write
-  Edit "Bash(node *)" "Bash(git *)"`; a case below 1.0 changes the skill or the routing text, never a grader unless the
+  Edit Bash`; a case below 1.0 changes the skill or the routing text, never a grader unless the
   grader is wrong
 - [ ] 4.3 Run the same command without `--runs 1 --ablation none`, with `--max-cost-usd 5`, and verify every case
   scores 1.0 with kaizen; record each case's WITH, W/OUT and Δ in `plugins/kaizen/README.md`
