@@ -14,10 +14,10 @@
   `02_notes/openspec/` adds `--store <project>`; neither exits 3; `--root` prints the resolved root), with a fake
   `openspec` on PATH that echoes its arguments, and verify it fails
 - [x] 2.2 Write `plugins/kaizen/bin/kaizen-openspec` and verify `tests/kaizen-openspec_test.sh` passes
-- [ ] 2.3 Write `tests/kaizen-change-id_test.sh` (first change is `0001-<slug>`; next after `0001` archived as
+- [x] 2.3 Write `tests/kaizen-change-id_test.sh` (first change is `0001-<slug>`; next after `0001` archived as
   `2026-11-28-0001-a` and `0002-b` active is `0003-<slug>`; a number is not reused after an archive; a slug that is not
   kebab-case is refused) and verify it fails
-- [ ] 2.4 Write `plugins/kaizen/bin/kaizen-change-id` and verify `tests/kaizen-change-id_test.sh` passes, and that it
+- [x] 2.4 Write `plugins/kaizen/bin/kaizen-change-id` and verify `tests/kaizen-change-id_test.sh` passes, and that it
   prints `0002-<slug>` in this repo once change 0001 exists
 
 ## 3. Routing and the Fix skill

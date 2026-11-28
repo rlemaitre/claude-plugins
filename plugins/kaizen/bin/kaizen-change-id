@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Prints the next OpenSpec change id of the project, NNNN-<slug>: one higher than the highest number among its changes,
+# active or archived (archived ones carry a YYYY-MM-DD- prefix). Numbers are never reused.
+set -euo pipefail
+
+slug="${1:-}"
+if [[ ! "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+  echo "kaizen-change-id: the slug must be kebab-case, as in add-login (got: '$slug')" >&2
+  exit 2
+fi
+
+root="$(kaizen-openspec --root)"
+highest=0
+for dir in "$root"/changes/*/ "$root"/changes/archive/*/; do
+  name="$(basename "$dir")"
+  name="${name#[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-}"
+  [[ "$name" =~ ^([0-9]{4})- ]] || continue
+  number=$((10#${BASH_REMATCH[1]}))
+  ((number > highest)) && highest=$number
+done
+
+printf '%04d-%s\n' $((highest + 1)) "$slug"
