@@ -77,4 +77,16 @@ else
   fail "Routing names the type when a small request grows"
 fi
 
+if grep -q "may come before step 2" "$PLUGIN/skills/fix/SKILL.md"; then
+  fail "the fix skill keeps reproduce before the choice"
+else
+  pass "the fix skill keeps reproduce before the choice"
+fi
+
+if sed -n "/^5\. \*\*Plan/,/^6\. /p" "$PLUGIN/skills/fix/SKILL.md" | grep -q "never offer to skip"; then
+  pass "the Plan step never offers to skip the change"
+else
+  fail "the Plan step never offers to skip the change"
+fi
+
 exit "$failures"

@@ -50,6 +50,16 @@ then scored 1.00.
 The cases at Δ 0 check that kaizen does no harm: no workflow proposed for a question or a one-line edit, no fix for a
 bug that does not reproduce.
 
+`fix-waits-for-plan-approval` resumes a recorded conversation, which carries a copy of the fix skill as it was when
+recorded. After changing that skill, re-record it, with its workspace patch, and check the case still passes:
+
+    plugins/kaizen/evals/fixtures/record-history.sh plugins/kaizen/evals/fixtures/slugify-repo.sh \
+      '/kaizen:fix slugify("Été") returns "t" instead of "ete".' \
+      plugins/kaizen/evals/fix-waits-for-plan-approval/history.jsonl
+
+The script keeps only the conversation and refuses to write it while anything personal remains. `claude plugin eval`
+also writes a raw session copy (`<uuid>.jsonl`) beside the case: it is git-ignored, delete it after a run.
+
 What the scores cover: routing, reproducing with a failing test, the root cause and the choice between a workaround and
 a proper fix. Not covered: inside the eval sandbox, kaizen's `bin/` scripts fail ("operation not permitted") and commits
 are blocked, so step 1's project file, the OpenSpec change records and the commit order are checked by the bash tests

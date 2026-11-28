@@ -1,0 +1,12 @@
+diff --git a/slugify.test.js b/slugify.test.js
+index 7038d55..5b08281 100644
+--- a/slugify.test.js
++++ b/slugify.test.js
+@@ -5,3 +5,7 @@ const slugify = require('./slugify')
+ test('joins words with dashes', () => {
+   assert.strictEqual(slugify('Hello World'), 'hello-world')
+ })
++
++test('strips accents from letters', () => {
++  assert.strictEqual(slugify('Été'), 'ete')
++})
