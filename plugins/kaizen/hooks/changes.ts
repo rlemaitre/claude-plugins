@@ -98,7 +98,8 @@ export async function renderChanges($: EngineInterface, e: RenderInput): Promise
     out.push(Text({ dimColor: true, children: ['Diffs and commits need a git repository.'] }))
     return out
   }
-  const log = (await git($, 'log', '--all', `--since=${startedAt}`, '--format=%h%x09%s')) ?? ''
+  // Local branches only: remote refs would list commits a pull brought in.
+  const log = (await git($, 'log', '--branches', `--since=${startedAt}`, '--format=%h%x09%s')) ?? ''
   const commits = log.split('\n').filter(Boolean).map(line => line.split('\t') as [string, string])
   out.push(Text({ children: [' '] }), Text({ bold: true, children: ['Commits'] }))
   if (commits.length === 0) out.push(Text({ dimColor: true, children: ['No commits yet.'] }))

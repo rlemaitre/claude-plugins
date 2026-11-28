@@ -113,8 +113,9 @@ export function registerPane(on: On): void {
   // Every tool call: note the files it changed, once it ran.
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
-    if (ran.deny === undefined && ran.isError !== true && (await trackCall($, String(e.tool), e))) {
-      await $.ui.invalidate('ui.render')
+    // Tracking runs git status after a Bash call: never make the call wait for it.
+    if (ran.deny === undefined && ran.isError !== true) {
+      void trackCall($, String(e.tool), e).then(changed => changed && $.ui.invalidate('ui.render'))
     }
     return ran
   })

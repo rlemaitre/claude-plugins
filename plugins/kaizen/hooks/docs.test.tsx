@@ -131,3 +131,27 @@ test('an open pane switches to Docs when Claude shows a file', async ($, on) => 
   expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('Ship it.')
   await ui.unmount()
 })
+
+test('an SVG shown again after it changed draws its new picture', async ($, on) => {
+  files(on as never, { '/repo/live.svg': '<svg/>' })
+  const pngs = [PNG, PNG.replace('AAAC0lEQVR4', 'AAAC0lEQVR5')]
+  let run = 0
+  on('process.run', () => ({ value: { ...RAN, exitCode: 0, stdout: pngs[Math.min(run++, 1)]! } }))
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/live.svg' })
+  const first = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await first.unmount()
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/live.svg' })
+  const again = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect((await again.find({ type: 'Image' }))?.props.source).toEqual({ png: pngs[1] })
+  await again.unmount()
+})
+
+test('a PNG over 2 MiB draws its alt text, not an Image', async ($, on) => {
+  const big = PNG + 'A'.repeat(3 * 1024 * 1024)
+  files(on as never, { '/repo/huge.png': big })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/huge.png' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Image' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /huge\.png/ })).toBeDefined()
+  await ui.unmount()
+})

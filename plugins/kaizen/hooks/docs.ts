@@ -10,6 +10,7 @@ export type FileKind = 'markdown' | 'image' | 'other'
 // Where mise and Homebrew put mmdc and rsvg-convert, for GUI-launched sessions with a bare PATH.
 const PATH = 'export PATH="$HOME/.local/share/mise/shims:$PATH:/opt/homebrew/bin:/usr/local/bin"'
 const MAX_ROWS = 40
+const MAX_PNG_BYTES = 2 * 1024 * 1024
 
 // A Markdown image on its own (![alt](src)) or a fenced Mermaid block.
 const PICTURE = /!\[([^\]]*)\]\(([^)\s]+)\)|```mermaid\n([\s\S]*?)\n```/g
@@ -55,24 +56,21 @@ function pngSize(png: string): { w: number; h: number } | undefined {
   return { w: u32(16), h: u32(20) }
 }
 
-const pictures = new Map<string, string | undefined>()
-
-async function convert($: EngineInterface, key: string, argv: string[], stdin?: string): Promise<string | undefined> {
-  if (pictures.has(key)) return pictures.get(key)
-  let png: string | undefined
+async function runPng($: EngineInterface, argv: string[], stdin?: string): Promise<string | undefined> {
   try {
     const ran = await $.process.run(argv, { stdin, timeoutMs: 30_000 })
-    png = ran.exitCode === 0 && ran.stdout.trim() ? ran.stdout.replace(/\s+/g, '') : undefined
+    return ran.exitCode === 0 && ran.stdout.trim() ? ran.stdout.replace(/\s+/g, '') : undefined
   } catch {
-    png = undefined
+    return undefined
   }
-  pictures.set(key, png)
-  return png
 }
+
+// Mermaid diagrams, by source: mmdc takes a few seconds and the source fixes the picture.
+const diagrams = new Map<string, string | undefined>()
 
 async function pngOf($: EngineInterface, path: string): Promise<string | undefined> {
   if (/\.svg$/i.test(path)) {
-    return convert($, `svg:${path}`, ['sh', '-c', `${PATH}; rsvg-convert -w 1600 "$1" | base64`, 'sh', path])
+    return runPng($, ['sh', '-c', `${PATH}; rsvg-convert -w 1600 "$1" | base64`, 'sh', path])
   }
   try {
     return (await $.fs.read(path, { as: 'bytes' })).base64
@@ -81,18 +79,25 @@ async function pngOf($: EngineInterface, path: string): Promise<string | undefin
   }
 }
 
-function mermaidPng($: EngineInterface, source: string): Promise<string | undefined> {
+async function mermaidPng($: EngineInterface, source: string): Promise<string | undefined> {
+  if (diagrams.has(source)) return diagrams.get(source)
   const script =
     `${PATH}; f="$(mktemp -t kaizen-mermaid).png"; ` +
     'mmdc -q -i - -o "$f" -b white >/dev/null && base64 <"$f"; s=$?; rm -f "$f"; exit $s'
-  return convert($, `mermaid:${source}`, ['sh', '-c', script], source)
+  const png = await runPng($, ['sh', '-c', script], source)
+  diagrams.set(source, png)
+  return png
 }
 
 function picture($: EngineInterface, e: RenderInput, png: string | undefined, alt: string, columns: number) {
   const elements = $.ui.resolve(e)
   const size = png ? pngSize(png) : undefined
   // A surface without Image (the VS Code extension) gets the alt text too.
-  if (!png || !size || !('Image' in elements)) return elements.Text({ dimColor: true, children: [`[${alt}]`] })
+  // Image takes 2 MiB of PNG at most; a bigger one would void the whole pane.
+  const fits = png !== undefined && (png.length * 3) / 4 <= MAX_PNG_BYTES
+  if (!png || !size || !fits || !('Image' in elements)) {
+    return elements.Text({ dimColor: true, children: [`[${alt}]`] })
+  }
   const rows = Math.max(1, Math.min(MAX_ROWS, Math.round((columns * size.h) / size.w / 2)))
   return elements.Image({ source: { png }, columns, rows, alt })
 }

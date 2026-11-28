@@ -45,7 +45,7 @@ async function changesTab($: any) {
 }
 
 test('edits and writes add their files, newest first', async ($, on) => {
-  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --all': '' })
+  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --branches': '' })
   await start($, on)
   await $.tool.call({ tool: 'Edit', file_path: '/repo/a.ts', old_string: 'x', new_string: 'y' })
   await $.tool.call({ tool: 'Write', file_path: '/repo/b.ts', content: 'z' })
@@ -61,7 +61,7 @@ test('a Bash call that changes a tracked file adds it', async ($, on) => {
     const line = e.argv.join(' ')
     if (line.includes('rev-parse --show-toplevel')) return ok('/repo\n')
     if (line.includes('status --porcelain')) return ok(status)
-    if (line.includes('log --all')) return ok('')
+    if (line.includes('log --branches')) return ok('')
     return failed
   })
   await start($, on)
@@ -78,7 +78,7 @@ test('choosing a file draws its diff against the last commit', async ($, on) => 
   git(on as never, {
     'rev-parse --show-toplevel': '/repo\n',
     'status --porcelain': '',
-    'log --all': '',
+    'log --branches': '',
     'ls-files --error-unmatch': 'a.ts\n',
     'diff HEAD -- /repo/a.ts': diff,
   })
@@ -93,7 +93,7 @@ test('choosing a file draws its diff against the last commit', async ($, on) => 
 })
 
 test('an untracked file draws as all added lines', async ($, on) => {
-  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --all': '' })
+  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --branches': '' })
   on('fs.read', () => ({ value: 'one\ntwo\n' }))
   await start($, on)
   await $.tool.call({ tool: 'Write', file_path: '/repo/new.md', content: 'one\ntwo\n' })
@@ -120,7 +120,7 @@ test('commits made since the session started are listed, and choosing one draws 
   git(on as never, {
     'rev-parse --show-toplevel': '/repo\n',
     'status --porcelain': '',
-    'log --all': 'abc1234\tfix: second\ndef5678\tfeat: first\n',
+    'log --branches': 'abc1234\tfix: second\ndef5678\tfeat: first\n',
     'show --format= abc1234': show,
   })
   await start($, on)
@@ -134,10 +134,44 @@ test('commits made since the session started are listed, and choosing one draws 
 })
 
 test('an open pane redraws when the session changes a file', async ($, on) => {
-  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --all': '' })
+  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --branches': '' })
   await start($, on)
   const ui = await changesTab($)
   await $.tool.call({ tool: 'Edit', file_path: '/repo/late.ts', old_string: 'x', new_string: 'y' })
   expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('late.ts')
+  await ui.unmount()
+})
+
+// The test runtime has setTimeout; the mod environment's types do not declare it.
+const later = (globalThis as unknown as { setTimeout: (run: () => void, ms: number) => void }).setTimeout
+
+test('a Bash call returns without waiting for git status', async ($, on) => {
+  let calls = 0
+  on('process.run', (_, e) => {
+    const line = e.argv.join(' ')
+    if (line.includes('rev-parse --show-toplevel')) return ok('/repo\n')
+    if (line.includes('status --porcelain') && ++calls > 1) return new Promise(() => {})
+    return ok('')
+  })
+  await start($, on)
+  const ran = await Promise.race([
+    $.tool.call({ tool: 'Bash', command: 'make' }),
+    new Promise(resolve => later(() => resolve('blocked'), 500)),
+  ])
+  expect(ran).not.toBe('blocked')
+})
+
+test('commits are read from local branches only, not remotes', async ($, on) => {
+  const logs: string[] = []
+  on('process.run', (_, e) => {
+    const line = e.argv.join(' ')
+    if (line.includes(' log ')) logs.push(line)
+    if (line.includes('rev-parse --show-toplevel')) return ok('/repo\n')
+    return ok('')
+  })
+  await start($, on)
+  const ui = await changesTab($)
+  expect(logs.length).toBeGreaterThan(0)
+  expect(logs.every(l => l.includes('--branches') && !l.includes('--all'))).toBe(true)
   await ui.unmount()
 })
