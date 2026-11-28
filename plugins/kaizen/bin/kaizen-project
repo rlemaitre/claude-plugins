@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prints the kaizen project files (.claude/kaizen.md) that apply to a directory: every one from the git root down to
+# it, root first, each after a "# <path relative to the root>" line. Outside git, only the directory's own file.
+set -euo pipefail
+
+dir="$(cd "${1:-.}" && pwd -P)"
+root="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null || echo "$dir")"
+root="$(cd "$root" && pwd -P)"
+
+# The directories from the root down to dir.
+dirs=("$root")
+rest="${dir#"$root"}"
+current="$root"
+IFS=/ read -r -a parts <<<"${rest#/}"
+for part in "${parts[@]}"; do
+  [[ -z "$part" ]] && continue
+  current="$current/$part"
+  dirs+=("$current")
+done
+
+for d in "${dirs[@]}"; do
+  file="$d/.claude/kaizen.md"
+  [[ -f "$file" ]] || continue
+  echo "# ${file#"$root"/}"
+  cat "$file"
+done

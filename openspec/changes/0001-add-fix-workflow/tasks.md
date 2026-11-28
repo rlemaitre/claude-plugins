@@ -2,10 +2,10 @@
 
 ## 1. Project file
 
-- [ ] 1.1 Write `tests/kaizen-project_test.sh` (no file prints nothing; root only; nested root first; a sibling is not
+- [x] 1.1 Write `tests/kaizen-project_test.sh` (no file prints nothing; root only; nested root first; a sibling is not
   read; outside git only the current directory) and verify it fails because `kaizen-project` does not exist
-- [ ] 1.2 Write `plugins/kaizen/bin/kaizen-project` per design.md and verify `tests/kaizen-project_test.sh` passes
-- [ ] 1.3 Document `kaizen-project` and `.claude/kaizen.md` in `plugins/kaizen/README.md`, add the test to the root
+- [x] 1.2 Write `plugins/kaizen/bin/kaizen-project` per design.md and verify `tests/kaizen-project_test.sh` passes
+- [x] 1.3 Document `kaizen-project` and `.claude/kaizen.md` in `plugins/kaizen/README.md`, add the test to the root
   README's Tests list, and verify the documented command prints the repo's project files
 
 ## 2. Change ids and spec stores

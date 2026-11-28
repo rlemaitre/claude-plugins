@@ -15,6 +15,13 @@ Skeleton. It:
 - answers, from a mod (a TypeScript hooks module), `/kaizen doctor` with its version, whether its rules file is
   there, and whether `gh` is found.
 
+## Project file
+
+A repo, or a package of a monorepo, says what ready, done, its issue tracker and deploy mean in `.claude/kaizen.md`,
+with any of the sections `## Ready`, `## Done`, `## Tracker` and `## Deploy`. Each level adds to the one above.
+
+    kaizen-project [dir]    # prints the files that apply to dir, root first (on the Bash tool's PATH)
+
 ## Requirements
 
 Claude Code 2.1.311 or later (mods load with no setting there).
