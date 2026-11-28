@@ -2,11 +2,11 @@
 
 ## 1. Gates in the rules and the skill
 
-- [ ] 1.1 Extend `tests/kaizen_test.sh` (`## Gates` is a heading of `core.md`; the fix skill has a step `**Plan.**`
+- [x] 1.1 Extend `tests/kaizen_test.sh` (`## Gates` is a heading of `core.md`; the fix skill has a step `**Plan.**`
   whose gate is Raph's approval; a Routing line names the grown-request case) and verify it fails
-- [ ] 1.2 Write `## Gates` and the Routing line in `rules/core.md`, keeping the 2,500-word cap, and verify
+- [x] 1.2 Write `## Gates` and the Routing line in `rules/core.md`, keeping the 2,500-word cap, and verify
   `tests/kaizen_test.sh` passes
-- [ ] 1.3 Update `skills/fix/SKILL.md` per design.md (type re-check at step 4, step 5 "Plan" with its gate), bump
+- [x] 1.3 Update `skills/fix/SKILL.md` per design.md (type re-check at step 4, step 5 "Plan" with its gate), bump
   `plugin.json` to `0.5.0`, and verify `tests/kaizen_test.sh` and `claude plugin validate plugins/kaizen` pass
 
 ## 2. Evals

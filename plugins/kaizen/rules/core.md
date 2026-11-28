@@ -15,8 +15,15 @@ kaizen is active.
   directly, with no proposal.
 - When Raph names the type (`/kaizen:<type>`, or "this is a fix"), start that workflow at once.
 - When a task turns out to be another type (a fix that needs a redesign), propose the switch; never switch silently.
+- When a question or a one-line edit turns out to need more (the page a link should point to does not exist), name
+  the task's type in that reply ("this is now a create task") before asking how to proceed.
 - Types: create, fix, review, maintain, write, explore. Only fix has a kaizen workflow yet (`kaizen:fix`); for the
   others, say kaizen has no workflow for it yet and work as usual.
+
+## Gates
+
+A workflow's gate is a point where Raph decides: a choice, an approval. At a gate, ask and stop until he answers, in
+every permission mode. Auto mode, or any mode that skips permission prompts, skips those prompts, never his decisions.
 
 ## Simplicity
 

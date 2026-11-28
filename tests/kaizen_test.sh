@@ -42,7 +42,7 @@ else
   fail "NOTICE.md credits i-have-adhd"
 fi
 
-for heading in "## Asking" "## Routing" "## Simplicity" "## Enforcement" "## Work" "## Git and PRs" "## Code intelligence" "## Memory" \
+for heading in "## Asking" "## Routing" "## Gates" "## Simplicity" "## Enforcement" "## Work" "## Git and PRs" "## Code intelligence" "## Memory" \
   "## Documents and images"; do
   if grep -qxF "$heading" "$PLUGIN/rules/core.md"; then pass "core.md has $heading"; else fail "core.md has $heading"; fi
 done
@@ -63,6 +63,18 @@ if sed -n "/^1\. \*\*Context/,/^2\. /p" "$PLUGIN/skills/fix/SKILL.md" | grep -q 
   pass "the fix skill finds the OpenSpec root at step 1, so its question joins step 4's"
 else
   fail "the fix skill finds the OpenSpec root at step 1, so its question joins step 4's"
+fi
+
+if grep -q "^5\. \*\*Plan\.\*\*" "$PLUGIN/skills/fix/SKILL.md" && sed -n "/^5\. \*\*Plan/,/^6\. /p" "$PLUGIN/skills/fix/SKILL.md" | grep -q "Gate: Raph approved the plan"; then
+  pass "the fix skill has a Plan step gated on Raph's approval"
+else
+  fail "the fix skill has a Plan step gated on Raph's approval"
+fi
+
+if sed -n "/^## Routing/,/^## Gates/p" "$PLUGIN/rules/core.md" | grep -qi "turns out to need more"; then
+  pass "Routing names the type when a small request grows"
+else
+  fail "Routing names the type when a small request grows"
 fi
 
 exit "$failures"
