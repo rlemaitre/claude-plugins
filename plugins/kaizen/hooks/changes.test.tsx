@@ -132,3 +132,12 @@ test('commits made since the session started are listed, and choosing one draws 
   expect(codes.map((c: FoundElement) => c.props.path)).toEqual(['a.ts', 'b.ts'])
   await ui.unmount()
 })
+
+test('an open pane redraws when the session changes a file', async ($, on) => {
+  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --all': '' })
+  await start($, on)
+  const ui = await changesTab($)
+  await $.tool.call({ tool: 'Edit', file_path: '/repo/late.ts', old_string: 'x', new_string: 'y' })
+  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('late.ts')
+  await ui.unmount()
+})

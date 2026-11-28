@@ -121,3 +121,13 @@ test('a PDF offers the default app, and opens only when pressed', async ($, on) 
   expect(runs).toEqual([['open', '/repo/report.pdf']])
   await ui.unmount()
 })
+
+test('an open pane switches to Docs when Claude shows a file', async ($, on) => {
+  files(on as never, { '/repo/plan.md': '# Plan\n\nShip it.' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'tab-changes' })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
+  expect((await ui.find({ type: 'Button', key: 'tab-docs' }))?.props.dimColor).toBe(false)
+  expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('Ship it.')
+  await ui.unmount()
+})

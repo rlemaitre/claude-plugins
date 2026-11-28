@@ -39,6 +39,8 @@ export async function showPath($: EngineInterface, path: string): Promise<Shown>
   docPath = path
   tab = 'docs'
   await openPane($)
+  // An open pane draws only when asked: ask, now that it shows something else.
+  await $.ui.invalidate('ui.render')
   if (kindOf(path) === 'other') {
     return {
       text:
@@ -111,7 +113,9 @@ export function registerPane(on: On): void {
   // Every tool call: note the files it changed, once it ran.
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
-    if (ran.deny === undefined && ran.isError !== true) await trackCall($, String(e.tool), e)
+    if (ran.deny === undefined && ran.isError !== true && (await trackCall($, String(e.tool), e))) {
+      await $.ui.invalidate('ui.render')
+    }
     return ran
   })
 

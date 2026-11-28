@@ -44,17 +44,22 @@ export async function startChanges($: EngineInterface, cwd: string): Promise<voi
   selected = undefined
 }
 
-export async function trackCall($: EngineInterface, tool: string, input: unknown): Promise<void> {
+// Notes the files a tool call changed; true when the list changed, so the pane can redraw.
+export async function trackCall($: EngineInterface, tool: string, input: unknown): Promise<boolean> {
   const field = FILE_TOOLS[tool]
   if (field) {
     const path = (input as Record<string, unknown>)[field]
-    if (typeof path === 'string') touch(path)
-    return
+    if (typeof path !== 'string') return false
+    touch(path)
+    return true
   }
-  if (tool !== 'Bash' || root === undefined) return
+  if (tool !== 'Bash' || root === undefined) return false
   const now = await statusLines($)
-  for (const line of now) if (!status.has(line)) touch(`${root}/${line.slice(3)}`)
+  const changed = [...now].filter(line => !status.has(line))
+  for (const line of changed) touch(`${root}/${line.slice(3)}`)
   status = now
+  // A Bash call may also have committed: the Commits list is read when the pane draws.
+  return changed.length > 0 || /\bgit\b/.test(String((input as { command?: unknown }).command ?? ''))
 }
 
 function label(path: string): string {
