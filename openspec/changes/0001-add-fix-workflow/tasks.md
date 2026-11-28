@@ -10,10 +10,10 @@
 
 ## 2. Change ids and spec stores
 
-- [ ] 2.1 Write `tests/kaizen-openspec_test.sh` (repo with `openspec/` runs plain; no `openspec/` but a sibling
+- [x] 2.1 Write `tests/kaizen-openspec_test.sh` (repo with `openspec/` runs plain; no `openspec/` but a sibling
   `02_notes/openspec/` adds `--store <project>`; neither exits 3; `--root` prints the resolved root), with a fake
   `openspec` on PATH that echoes its arguments, and verify it fails
-- [ ] 2.2 Write `plugins/kaizen/bin/kaizen-openspec` and verify `tests/kaizen-openspec_test.sh` passes
+- [x] 2.2 Write `plugins/kaizen/bin/kaizen-openspec` and verify `tests/kaizen-openspec_test.sh` passes
 - [ ] 2.3 Write `tests/kaizen-change-id_test.sh` (first change is `0001-<slug>`; next after `0001` archived as
   `2026-11-28-0001-a` and `0002-b` active is `0003-<slug>`; a number is not reused after an archive; a slug that is not
   kebab-case is refused) and verify it fails

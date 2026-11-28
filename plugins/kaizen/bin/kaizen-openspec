@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Runs openspec against the project's OpenSpec root: the repo's openspec/ when it has one, else the project's own store
+# (02_notes/openspec/ beside the repo, named after the project folder) through --store. --root prints that root.
+# Exits 3 when the project has neither, so the caller can ask where the specs go.
+set -euo pipefail
+
+repo="$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)"
+project="$(dirname "$repo")"
+
+if [[ -d "$repo/openspec" ]]; then
+  root="$repo/openspec"
+  store=()
+elif [[ -d "$project/02_notes/openspec" ]]; then
+  root="$project/02_notes/openspec"
+  store=(--store "$(basename "$project")")
+else
+  echo "kaizen-openspec: no OpenSpec root: $repo has no openspec/ and $project has no 02_notes/openspec/" >&2
+  exit 3
+fi
+
+if [[ "${1:-}" == --root ]]; then
+  echo "$root"
+else
+  exec openspec "$@" ${store[@]+"${store[@]}"}
+fi

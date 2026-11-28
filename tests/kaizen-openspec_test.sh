@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Tests for plugins/kaizen/bin/kaizen-openspec: which OpenSpec root a project uses, with a fake openspec on PATH.
+# shellcheck disable=SC2016 # the fake openspec is written with a single-quoted body on purpose
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BIN="$ROOT/plugins/kaizen/bin/kaizen-openspec"
+TMP="$(cd "$(mktemp -d)" && pwd -P)"; trap 'rm -rf "$TMP"' EXIT
+failures=0
+pass() { echo "ok: $1"; }
+fail() { echo "FAIL: $1"; failures=$((failures + 1)); }
+same() { if [[ "$2" == "$3" ]]; then pass "$1"; else fail "$1: expected [$2], got [$3]"; fi; }
+
+mkdir -p "$TMP/fake"
+printf '%s\n' '#!/usr/bin/env bash' 'echo "openspec $*"' >"$TMP/fake/openspec"
+chmod +x "$TMP/fake/openspec"
+run() { (cd "$1" && shift && PATH="$TMP/fake:$PATH" "$BIN" "$@" 2>&1; echo "exit=$?"); }
+
+# A project folder holding repo/ (a git repo) and, sometimes, 02_notes/openspec/.
+make_project() { mkdir -p "$TMP/$1/repo/src"; git -C "$TMP/$1/repo" init -q; }
+
+make_project inrepo; mkdir -p "$TMP/inrepo/repo/openspec"
+same "a repo with openspec/ runs openspec as is" "openspec list --specs
+exit=0" "$(run "$TMP/inrepo/repo/src" list --specs)"
+same "--root prints the repo's openspec/" "$TMP/inrepo/repo/openspec
+exit=0" "$(run "$TMP/inrepo/repo/src" --root)"
+
+same "works under macOS bash 3.2" "openspec list
+exit=0" "$(cd "$TMP/inrepo/repo" && PATH="$TMP/fake:$PATH" /bin/bash "$BIN" list 2>&1; echo "exit=$?")"
+
+make_project acme; mkdir -p "$TMP/acme/02_notes/openspec"
+same "no openspec/ but a project store adds --store <project>" "openspec new change 0001-a --store acme
+exit=0" "$(run "$TMP/acme/repo/src" new change 0001-a)"
+same "--root prints the project store" "$TMP/acme/02_notes/openspec
+exit=0" "$(run "$TMP/acme/repo" --root)"
+
+make_project bare
+out="$(run "$TMP/bare/repo" list)"
+same "neither exits 3" "exit=3" "$(tail -1 <<<"$out")"
+if grep -q "no OpenSpec root" <<<"$out"; then pass "neither says why"; else fail "neither says why: $out"; fi
+
+exit "$failures"

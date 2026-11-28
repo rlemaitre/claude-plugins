@@ -12,7 +12,7 @@ dirs=("$root")
 rest="${dir#"$root"}"
 current="$root"
 IFS=/ read -r -a parts <<<"${rest#/}"
-for part in "${parts[@]}"; do
+for part in ${parts[@]+"${parts[@]}"}; do
   [[ -z "$part" ]] && continue
   current="$current/$part"
   dirs+=("$current")

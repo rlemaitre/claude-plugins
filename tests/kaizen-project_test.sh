@@ -34,6 +34,10 @@ mise run check
 staging" "$out"
 if grep -q vercel <<<"$out"; then fail "a sibling package is not read"; else pass "a sibling package is not read"; fi
 
+same "works under macOS bash 3.2" "# .claude/kaizen.md
+## Done
+mise run check" "$(cd "$R" && /bin/bash "$BIN" 2>&1)"
+
 N="$TMP/plain/child"; mkdir -p "$N"
 project "$TMP/plain" "## Done
 parent"
