@@ -19,11 +19,11 @@
 - [ ] 2.3 Run the whole suite with the baseline, `--max-cost-usd 6`, verify every case scores 1.0 with kaizen, and
   update the scores table in `plugins/kaizen/README.md`
 
-## 3. Both Macs
+## 3. This Mac
 
-- [ ] 3.1 After Raph merges and pushes, on each Mac: update kaizen, run `/kaizen:fix` on a bug bigger than one line,
-  and verify the plan is shown and nothing is edited before approval, also in auto mode; record it in the design
-  document's section 11
+- [ ] 3.1 On this Mac, in a session started with `claude --plugin-dir plugins/kaizen`: run `/kaizen:fix` on a bug
+  bigger than one line, and verify the plan is shown and nothing is edited before approval, also in auto mode; record
+  it in the design document's section 11
 
 ## Workflow follow-up
 
