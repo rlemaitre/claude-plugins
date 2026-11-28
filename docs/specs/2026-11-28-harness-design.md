@@ -172,6 +172,29 @@ kaizen works with Claude Code's own mechanisms for large codebases
 8. **Learned rules at the right level:** a package's `CLAUDE.md` for one package, a `.claude/rules/` file with
    `paths:` for scattered paths, the root for everything.
 
+### 4.11 Specs and changes (Raph's decisions, 2026-11-28)
+
+kaizen keeps specs and changes the OpenSpec way (<https://openspec.dev>, MIT) and drives the `openspec` CLI rather than
+reimplementing it.
+
+- **Living specs:** `openspec/specs/` holds what the project does now, as requirements with WHEN/THEN scenarios.
+- **A change per piece of work:** `openspec/changes/<id>/` holds `proposal.md` (why, what changes), spec deltas
+  (ADDED, MODIFIED, REMOVED requirements), `design.md` (how) and `tasks.md` (the plan). Archiving merges the deltas
+  into the living specs.
+- **Archived changes are the ADRs:** each keeps its proposal and design, dated, so there is no separate ADR folder.
+- **Order:** a change's id is `NNNN-<slug>`, a per-project sequence number one higher than any existing change, active
+  or archived, never reused (`0003-add-fix-workflow`). OpenSpec prefixes the archive date, so
+  `archive/2026-11-28-0003-add-fix-workflow/` sorts by day, then by number. kaizen's script `kaizen-change-id` computes
+  the next id.
+- **Where they live:** committed in the repo's `openspec/` by default. For a project that does not want them in its
+  repo (at work, for instance), the project's own store: `03_projects/<project>/02_notes/openspec/`, named after the
+  project folder, registered once per Mac (`openspec store register`), used with `--store <project>` on every call, so
+  the repo carries no file. It is never pushed by OpenSpec, and work stores stay on the work Mac.
+- **Tooling:** the `openspec` CLI comes from the dotfiles (Homebrew formula), with telemetry off
+  (`OPENSPEC_TELEMETRY=0`). `/kaizen setup` and `/kaizen doctor` register and check the stores.
+- The Create (5.1) and Fix (5.2) workflows produce their design and plan as an OpenSpec change. This design document
+  stays as kaizen's vision document; kaizen's own work is tracked as changes from `0001` on.
+
 ## 5. Workflows
 
 ### 5.1 Create
