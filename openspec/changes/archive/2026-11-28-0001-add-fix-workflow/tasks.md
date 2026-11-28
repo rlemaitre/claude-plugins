@@ -43,7 +43,7 @@
 
 ## 5. Both Macs
 
-- [ ] 5.1 After Raph merges and pushes, on each Mac: update kaizen from the marketplace, check that `/kaizen:fix` is
+- [x] 5.1 After Raph merges and pushes, on each Mac: update kaizen from the marketplace, check that `/kaizen:fix` is
   offered, and that a real bug report in one of his repos gets the fix workflow proposed before any edit; record both
   in the design document's section 11
 

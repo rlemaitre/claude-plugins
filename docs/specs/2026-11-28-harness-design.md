@@ -435,6 +435,10 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      (`## Simplicity` after `## Asking`); `git add -A` is refused with kaizen's reason. At work the refusal lists
      `cc-plugin-sec-default, kaizen, cc-plugin-privacy`, so the organization's plugins let `tool.check` guards run.
      The global `CLAUDE.md` is trimmed, `~/.claude/rules/` and `i-have-adhd` are gone.
+   - Verified 2026-11-28 on both Macs, kaizen 0.4.0 (change `0001-add-fix-workflow`): `/kaizen:fix` is offered, and a
+     bug report gets the fix workflow proposed before any edit. On athena, a bug report whose fix looked like a one-line
+     edit went straight through, as specified; change `0002` will make kaizen name the new type when such a request
+     turns out bigger.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.
