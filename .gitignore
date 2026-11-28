@@ -6,3 +6,6 @@ __pycache__/
 
 # Types the engine writes beside a mod loaded from its folder
 plugins/*/.claude-plugin/types/
+
+# claude plugin eval output
+plugins/*/evals/results/

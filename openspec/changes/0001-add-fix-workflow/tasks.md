@@ -31,7 +31,7 @@
 
 ## 4. Evals
 
-- [ ] 4.1 Write `plugins/kaizen/evals/fixtures/slugify-repo.sh` and verify, run in an empty temp dir, that
+- [x] 4.1 Write `plugins/kaizen/evals/fixtures/slugify-repo.sh` and verify, run in an empty temp dir, that
   `node -e 'console.log(require("./slugify")("Été"))'` prints `t` and `node --test` passes
 - [ ] 4.2 Write the four cases of design.md, add `plugins/*/evals/results/` to `.gitignore`, and verify each scores
   1.0 with `claude plugin eval plugins/kaizen --scaffold --trust-plugin --runs 1 --ablation none --allow-tools Write
