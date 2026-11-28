@@ -1,0 +1,1 @@
+../fixtures/slugify-repo-failing-test.sh

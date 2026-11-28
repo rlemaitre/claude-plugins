@@ -13,7 +13,7 @@
 
 - [x] 2.1 Add the `route-skips-one-line-edit` and `route-grows-into-create` fixtures and cases, and verify each scores
   1.0 at `--runs 1 --ablation none`
-- [ ] 2.2 Record the `/kaizen:fix` conversation up to Raph's choice on the slugify fixture, scrub its local paths,
+- [x] 2.2 Record the `/kaizen:fix` conversation up to Raph's choice on the slugify fixture, scrub its local paths,
   write `fix-waits-for-plan-approval` with it as `context.history_file`, and verify the case loads and scores 1.0 at
   `--runs 1 --ablation none`
 - [ ] 2.3 Run the whole suite with the baseline, `--max-cost-usd 6`, verify every case scores 1.0 with kaizen, and
