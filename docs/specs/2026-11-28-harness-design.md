@@ -294,22 +294,20 @@ For comprehension, learning, or a brain dump.
 
 ### 6.3 Display
 
-Everything Raph reads goes inside Claude Code where possible.
+Everything Raph reads goes inside Claude Code, in one **kaizen pane with tabs**, drawn natively by kaizen's mod (the
+mod API's `Markdown`, `Code` with diffs, and `Image` elements): no HTML, no browser, no sign-in. (Raph's decision,
+2026-11-28, replacing the earlier "documents and PRs through terminal-browser" design.)
 
-- **Engine:** the terminal-browser plugin's mod adds `$.browser.open({ url })`, which opens a page in a browser pane
-  inside Claude Code. The harness lists `terminal-browser` under `dependencies` in its `plugin.json` and calls it. The
-  terminal-browser CLI split is the fallback where the mod is not loaded, then the default browser where the terminal
-  cannot draw (the desktop app).
-- **Documents** (plans, specs, reports): the absorbed md-show renders Markdown to one HTML page (pandoc, Mermaid to
-  SVG) and opens it with `$.browser.open`, not in a new terminal pane.
-- **Session changes:** a view of the files the session changed and their diffs. It is fed by the `tool.call` results of
-  edits and writes, plus `git diff` for changes made through shell commands.
-- **PRs and issues:** GitHub PRs and issues, and Linear issues, are rendered from CLI data (`gh pr view --json`,
-  `gh issue view --json`, Linear's API) into a local page, opened with `$.browser.open`. No sign-in in the browser, and
-  the CLI-first rule holds. (Raph's decision, 2026-11-28, after section 11's check: signing in inside the pane is
-  awkward because a paste goes to Claude's prompt, not to the page.) The browser itself stays for documents and public
-  pages.
-- **Images and diagrams:** kitty-image, as today.
+- **Docs:** a Markdown file (plan, spec, report), with its PNG and SVG images and its Mermaid diagrams drawn as
+  pictures (SVG through `rsvg-convert`, Mermaid through `mmdc`, both to PNG) where the terminal draws images, as alt
+  text or source elsewhere. A PNG or SVG can be shown on its own. A file the pane cannot draw (a PDF) offers "Open with
+  the default app", opened only when Raph presses it. This absorbs md-show and kitty-image.
+- **Changes:** the files the session changed (its edits and writes, and the tracked files a shell command changed) and
+  the commits it made, newest first; choosing one shows its diff.
+- **PR** and **Issue** (change 0004): the current branch's PR and the issue being worked on, from CLI data
+  (`gh pr view --json`, `gh issue view --json`, Linear's API), so the CLI-first rule holds.
+- **Opening it:** `/kaizen show [file]` for Raph, and kaizen's `show` tool for Claude.
+- The terminal-browser plugin stays for public web pages.
 
 ### 6.4 Memory
 
@@ -386,7 +384,7 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
 | `pr-flow` | absorbed into Review and Create's review phase |
 | `worktree-sessions` | absorbed into Implement, Review and the tasks feature |
 | `intellij` guard | absorbed into the harness guards |
-| `md-show`, `kitty-image` | absorbed as display tools (6.3); md-show opens pages through `$.browser`; `kitty-image` is MIT, from hood: its NOTICE stays and its upstream sync ends |
+| `md-show`, `kitty-image` | replaced by the kaizen pane's Docs tab (6.3); kaizen's `NOTICE.md` credits kitty-image (MIT, hood) for the PNG-size code it adapts; uninstalled in the retirement plan |
 | `terminal-browser` | kept separate, a dependency: the harness calls its `$.browser` API |
 | `productivity` | not absorbed; replaced by the tasks feature (7) and the memory design (6.4) |
 | `office`, `slidev` | kept separate |

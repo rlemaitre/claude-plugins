@@ -115,13 +115,15 @@ Saving:
 
 ## Documents and images
 
-In a kitty-graphics terminal, the kitty-image plugin's `show_image` tool draws images inline.
+Show Raph documents and images with kaizen's `show` tool: it draws them in the kaizen pane, inside Claude Code.
 
-- When a chart, diagram, flow, layout or sketch explains better than text, draw it with `show_image`, not ASCII art.
-- Hand-written `svg` for sketches and diagrams: explicit viewBox, a background color, readable font sizes. Render
-  graphs and plots to a file (graphviz `dot -Tpng`, gnuplot) and pass its `path`.
-- Keep the key facts in the text: the image supports the answer, it does not replace it.
-- If `show_image` says the terminal cannot draw images, stop using it for the rest of the session.
+- A document (a plan, a spec, a report): show its Markdown file. Its PNG and SVG images and its Mermaid blocks draw as
+  pictures in kitty and Ghostty, and as alt text or source elsewhere. Give the path in the reply as usual.
+- When a chart, diagram, flow, layout or sketch explains better than text, draw it (a Mermaid block in a Markdown
+  file, an SVG with an explicit viewBox, a background color and readable font sizes, or a PNG rendered with
+  graphviz `dot -Tpng` or gnuplot) and show it, not ASCII art.
+- Keep the key facts in the text: the picture supports the answer, it does not replace it.
+- A file the pane cannot draw (a PDF) gets an "Open with the default app" button: tell Raph it is there.
 
 Wrap Markdown prose at 120 columns (`[*.md] max_line_length` in `~/.editorconfig`).
 A closer `.editorconfig` or the repo's own lint config wins. Code blocks and tables may be longer. When editing an
@@ -129,5 +131,4 @@ existing file, keep its line breaks: only wrap the lines you write or change, ne
 
 - Write documents in Markdown, or in the format of the tool they live in (PR, Linear, Notion). Markdown is the
   source of truth: I can edit it, git diffs it, and agents read it cheaply.
-- To show me one (a plan, a spec, a report), use the md-show plugin's skill, then give the path in the reply as usual.
-  Its skill also covers diagrams and the look of the rare one-off HTML page.
+- To show me one, use kaizen's `show` tool (above).

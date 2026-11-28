@@ -25,7 +25,7 @@
 
 ## 4. Rules, design and version
 
-- [ ] 4.1 Update `rules/core.md` "Documents and images" to use kaizen's `show` tool, update the design document's 6.3,
+- [x] 4.1 Update `rules/core.md` "Documents and images" to use kaizen's `show` tool, update the design document's 6.3,
   bump `plugin.json` to `0.6.0`, and verify `tests/kaizen_test.sh` (word cap included) and `openspec validate --strict`
   pass
 

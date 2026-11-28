@@ -45,7 +45,7 @@ function resolve(docPath: string, src: string): string | undefined {
   return parts.join('/')
 }
 
-// PNG width and height live big-endian at bytes 16..24 of the IHDR chunk.
+// PNG width and height live big-endian at bytes 16..24 of the IHDR chunk. Adapted from kitty-image (MIT): NOTICE.md.
 function pngSize(png: string): { w: number; h: number } | undefined {
   const head = atob(png.slice(0, 44))
   if (head.slice(1, 4) !== 'PNG') return undefined

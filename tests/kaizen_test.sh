@@ -89,4 +89,10 @@ else
   fail "the Plan step never offers to skip the change"
 fi
 
+if grep -qF 'kaizen'"'"'s `show` tool' "$PLUGIN/rules/core.md" && ! grep -qE "md-show plugin|kitty-image plugin" "$PLUGIN/rules/core.md"; then
+  pass "core.md shows documents and images with kaizen's show tool"
+else
+  fail "core.md shows documents and images with kaizen's show tool"
+fi
+
 exit "$failures"
