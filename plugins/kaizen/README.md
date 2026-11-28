@@ -22,6 +22,27 @@ with any of the sections `## Ready`, `## Done`, `## Tracker` and `## Deploy`. Ea
 
     kaizen-project [dir]    # prints the files that apply to dir, root first (on the Bash tool's PATH)
 
+## Evals
+
+`evals/` holds `claude plugin eval` cases for routing and the fix workflow, on a small fixture repo
+(`evals/fixtures/slugify-repo.sh`). Run them from the repo root:
+
+    claude plugin eval plugins/kaizen --trust-plugin --scaffold --allow-tools Write Edit Bash
+
+Bash-granting runs need a sandbox that can keep `~/.gnupg` out, which fails when that folder holds a symbolic link.
+
+Last full run (2026-11-28, kaizen 0.4.0, 3 runs per case, $3.91):
+
+| Case | With kaizen | Without | Δ |
+|---|---|---|---|
+| `route-proposes-fix` | 1.00 | 0.00 | +1.00 |
+| `fix-reproduces-first` | 1.00 | 0.33 | +0.67 |
+| `fix-cannot-reproduce` | 1.00 | 1.00 | 0 |
+| `route-skips-question` | 1.00 | 1.00 | 0 |
+
+The two cases at Δ 0 check that kaizen does no harm: no workflow proposed for a question, no fix for a bug that does not
+reproduce.
+
 ## Requirements
 
 Claude Code 2.1.311 or later (mods load with no setting there).
