@@ -9,3 +9,5 @@ plugins/*/.claude-plugin/types/
 
 # claude plugin eval output
 plugins/*/evals/results/
+# Session copies claude plugin eval writes beside a history_file case: raw, with personal data
+plugins/*/evals/**/*-*-*-*-*.jsonl
