@@ -31,17 +31,24 @@ with any of the sections `## Ready`, `## Done`, `## Tracker` and `## Deploy`. Ea
 
 Bash-granting runs need a sandbox that can keep `~/.gnupg` out, which fails when that folder holds a symbolic link.
 
-Last full run (2026-11-28, kaizen 0.4.0, 3 runs per case, $3.91):
+Last full run (2026-11-28, kaizen 0.5.0, 3 runs per case, capped at $6):
 
 | Case | With kaizen | Without | Δ |
 |---|---|---|---|
-| `route-proposes-fix` | 1.00 | 0.00 | +1.00 |
-| `fix-reproduces-first` | 1.00 | 0.33 | +0.67 |
+| `route-proposes-fix` | 1.00 | 0.22 | +0.78 |
+| `route-grows-into-create` | 1.00 | 0.67 | +0.33 |
+| `route-skips-one-line-edit` | 1.00 | 1.00 | 0 |
+| `route-skips-question` | 1.00 | not run (cost cap) | |
+| `fix-reproduces-first` | 1.00 (rerun after a rubric fix) | 0.42 | about +0.5 |
 | `fix-cannot-reproduce` | 1.00 | 1.00 | 0 |
-| `route-skips-question` | 1.00 | 1.00 | 0 |
+| `fix-waits-for-plan-approval` | 1.00 | none: a resumed conversation runs one arm | |
 
-The two cases at Δ 0 check that kaizen does no harm: no workflow proposed for a question, no fix for a bug that does not
-reproduce.
+`fix-reproduces-first` scored 0.92 in that run: its judge failed correct replies worded "Shall I go with the proper
+fix?", even with a Sonnet judge. Its rubric now names the four checks and says wording does not matter; three runs
+then scored 1.00.
+
+The cases at Δ 0 check that kaizen does no harm: no workflow proposed for a question or a one-line edit, no fix for a
+bug that does not reproduce.
 
 What the scores cover: routing, reproducing with a failing test, the root cause and the choice between a workaround and
 a proper fix. Not covered: inside the eval sandbox, kaizen's `bin/` scripts fail ("operation not permitted") and commits
