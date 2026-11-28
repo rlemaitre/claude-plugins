@@ -1,0 +1,40 @@
+## Purpose
+
+Give Raph one place inside the session to read what kaizen shows him, organized in tabs, opened by him or by Claude.
+
+## ADDED Requirements
+
+### Requirement: One pane with tabs
+
+kaizen SHALL draw a single pane titled `kaizen` whose first row lists its tabs (Docs, Changes), shows which one is
+open, and switches tabs with a press or the tab's number key.
+
+#### Scenario: Switching tabs
+
+- **GIVEN** the pane is open on Docs
+- **WHEN** Raph presses `2`
+- **THEN** the pane shows the Changes tab, and the tab row marks Changes as open
+
+### Requirement: Opening the pane
+
+The pane SHALL open from `/kaizen show [file]` and from a `show` tool Claude can call with a file path; a Markdown or
+image path opens the Docs tab on that file, no path opens the pane on the tab last open.
+
+#### Scenario: Claude shows a plan
+
+- **WHEN** Claude calls the `show` tool with the path of a Markdown file
+- **THEN** the pane opens on the Docs tab with that file
+
+#### Scenario: Raph opens the pane
+
+- **WHEN** Raph runs `/kaizen show` with no argument
+- **THEN** the pane opens on the tab that was open last, or Docs the first time
+
+### Requirement: Closing
+
+Esc SHALL close the pane, and opening it again SHALL keep its tabs' content.
+
+#### Scenario: Close and reopen
+
+- **WHEN** Raph closes the pane with Esc and runs `/kaizen show` again
+- **THEN** the pane shows the same tab and document as before
