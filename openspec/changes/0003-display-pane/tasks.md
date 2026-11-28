@@ -31,7 +31,7 @@
 
 ## 5. This Mac
 
-- [ ] 5.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify: Claude shows a plan with a Mermaid
+- [x] 5.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify: Claude shows a plan with a Mermaid
   diagram and an image in the Docs tab; after a few edits and a commit, the Changes tab lists the files and the commit
   and shows their diffs; a PDF offers to open in the default app; record it in the design document's section 11
 

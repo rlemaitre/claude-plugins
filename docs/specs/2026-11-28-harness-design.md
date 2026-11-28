@@ -441,6 +441,11 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      the slugify fixture: the fix workflow stopped at the choice, then wrote the plan as an OpenSpec change and stopped
      until approval with `slugify.js` untouched; after approval it committed the plan, the failing tests, then the
      fix, on a new branch. With `--plugin-dir`, only the working-tree copy of kaizen loads.
+   - Verified 2026-11-28 on athena, kaizen 0.6.0 (change `0003-display-pane`), driven through Rex: Claude shows a plan
+     with the `show` tool and the pane draws its Markdown, its Mermaid diagram and its PNG as pictures; the Changes tab
+     lists an edited file and the session's commit with their diffs; a PDF offers "Open with the default app". The run
+     found that an open pane did not redraw when its content changed (fixed). Known gaps: a file a shell command edits
+     and commits in the same call shows only under Commits; a `--plugin-dir` reload restarts the session clock.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.
