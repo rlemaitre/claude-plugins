@@ -9,7 +9,9 @@ Fix a problem the same careful way each time. Each step ends at a gate: do not s
 gate holds.
 
 1. **Context.** Run `kaizen-project` and keep its Ready, Done, Tracker and Deploy sections. When Raph gave an issue or
-   an error event, read it through its CLI first (`gh issue view`, `sentry-cli`, `gcloud logging read`).
+   an error event, read it through its CLI first (`gh issue view`, `sentry-cli`, `gcloud logging read`). Run
+   `kaizen-openspec --root`: when it exits 3, the project has no place for specs yet, and the step 4 message also asks
+   whether to initialize `openspec/` in the repo or a store in the project's `02_notes/openspec/`.
    Gate: you know what "done" means here.
 
 2. **Reproduce.** On a code project, write a test that fails because of the problem, in the package that changed, and
@@ -31,8 +33,7 @@ gate holds.
 
 5. **Record.** Unless the fix is a one-line edit, keep it as an OpenSpec change: `kaizen-change-id <slug>` for the id,
    `kaizen-openspec new change <id>`, then a `proposal.md` (the problem, the root cause, the chosen option), a spec
-   delta when behavior changes, and `tasks.md`. When `kaizen-openspec` exits 3, ask Raph whether to initialize
-   `openspec/` in the repo or a store in the project's `02_notes/openspec/`.
+   delta when behavior changes, and `tasks.md`, where Raph's step 4 answer said the specs go.
 
 6. **Implement.** Commit the failing test first, then the fix, even when the fix touches files the test does not cover.
    Run the checks of the package that changed.

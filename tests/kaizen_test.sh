@@ -59,4 +59,10 @@ else
   fail "the fix skill's description says only when to use it"
 fi
 
+if sed -n "/^1\. \*\*Context/,/^2\. /p" "$PLUGIN/skills/fix/SKILL.md" | grep -q "kaizen-openspec --root"; then
+  pass "the fix skill finds the OpenSpec root at step 1, so its question joins step 4's"
+else
+  fail "the fix skill finds the OpenSpec root at step 1, so its question joins step 4's"
+fi
+
 exit "$failures"

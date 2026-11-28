@@ -43,6 +43,11 @@ Last full run (2026-11-28, kaizen 0.4.0, 3 runs per case, $3.91):
 The two cases at Δ 0 check that kaizen does no harm: no workflow proposed for a question, no fix for a bug that does not
 reproduce.
 
+What the scores cover: routing, reproducing with a failing test, the root cause and the choice between a workaround and
+a proper fix. Not covered: inside the eval sandbox, kaizen's `bin/` scripts fail ("operation not permitted") and commits
+are blocked, so step 1's project file, the OpenSpec change records and the commit order are checked by the bash tests
+and by hand, not by these evals.
+
 ## Requirements
 
 Claude Code 2.1.311 or later (mods load with no setting there).
