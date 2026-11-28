@@ -439,6 +439,10 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      bug report gets the fix workflow proposed before any edit. On athena, a bug report whose fix looked like a one-line
      edit went straight through, as specified; change `0002` will make kaizen name the new type when such a request
      turns out bigger.
+   - Verified 2026-11-28 on athena, kaizen 0.5.0 (change `0002-gate-the-fix-plan`), driven through Rex in auto mode on
+     the slugify fixture: the fix workflow stopped at the choice, then wrote the plan as an OpenSpec change and stopped
+     until approval with `slugify.js` untouched; after approval it committed the plan, the failing tests, then the
+     fix, on a new branch. With `--plugin-dir`, only the working-tree copy of kaizen loads.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.

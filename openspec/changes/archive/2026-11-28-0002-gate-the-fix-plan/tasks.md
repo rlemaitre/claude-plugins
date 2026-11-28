@@ -21,7 +21,7 @@
 
 ## 3. This Mac
 
-- [ ] 3.1 On this Mac, in a session started with `claude --plugin-dir plugins/kaizen`: run `/kaizen:fix` on a bug
+- [x] 3.1 On this Mac, in a session started with `claude --plugin-dir plugins/kaizen`: run `/kaizen:fix` on a bug
   bigger than one line, and verify the plan is shown and nothing is edited before approval, also in auto mode; record
   it in the design document's section 11
 
