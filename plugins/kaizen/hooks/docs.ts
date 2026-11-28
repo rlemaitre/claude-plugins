@@ -8,7 +8,7 @@ export type Part =
 export type FileKind = 'markdown' | 'image' | 'other'
 
 // Where mise and Homebrew put mmdc and rsvg-convert, for GUI-launched sessions with a bare PATH.
-const PATH = 'export PATH="$HOME/.local/share/mise/shims:$PATH:/opt/homebrew/bin:/usr/local/bin"'
+export const PATH = 'export PATH="$HOME/.local/share/mise/shims:$PATH:/opt/homebrew/bin:/usr/local/bin"'
 const MAX_ROWS = 40
 const MAX_PNG_BYTES = 2 * 1024 * 1024
 

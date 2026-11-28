@@ -3,7 +3,7 @@ import type { Register } from 'claude-code'
 import { startChanges } from './changes'
 import { doctorReport, USAGE } from './doctor'
 import { guardVerdict } from './guards'
-import { openPane, registerPane, SHOW_SPEC, showPath } from './pane'
+import { openPane, registerPane, SHOW_SPEC, showPath, showTab } from './pane'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -22,6 +22,10 @@ export const register: Register = on => {
     if (sub === 'doctor') return { text: await doctorReport($) }
     if (sub === 'show') {
       const file = e.args.trim().slice('show'.length).trim()
+      if (file === 'pr') {
+        await showTab($, 'pr')
+        return { text: 'kaizen pane opened on the PR tab.' }
+      }
       if (file) return { text: (await showPath($, file)).text }
       await openPane($)
       return { text: 'kaizen pane opened.' }

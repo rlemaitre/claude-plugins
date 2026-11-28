@@ -32,6 +32,14 @@ async function statusLines($: EngineInterface): Promise<Set<string>> {
   return new Set((out ?? '').split('\n').filter(Boolean))
 }
 
+export function repoRoot(): string | undefined {
+  return root
+}
+
+export async function currentBranch($: EngineInterface): Promise<string | undefined> {
+  return (await git($, 'rev-parse', '--abbrev-ref', 'HEAD'))?.trim() || undefined
+}
+
 function touch(path: string): void {
   files = [path, ...files.filter(f => f !== path)]
 }

@@ -2,6 +2,7 @@ import type { EngineInterface, On, RenderElement, RenderInput } from 'claude-cod
 
 import { renderChanges, trackCall } from './changes'
 import { kindOf, renderDoc } from './docs'
+import { refreshPr, renderPr } from './pr'
 
 export const PANE = 'kaizen'
 export const SHOW_TOOL = 'mcp__kaizen__show'
@@ -20,11 +21,12 @@ export const SHOW_SPEC = {
   isDeferred: false,
 } as const
 
-type Tab = 'docs' | 'changes'
+export type Tab = 'docs' | 'changes' | 'pr'
 
 const TABS: { id: Tab; label: string; hotkey: string }[] = [
   { id: 'docs', label: 'Docs', hotkey: '1' },
   { id: 'changes', label: 'Changes', hotkey: '2' },
+  { id: 'pr', label: 'PR', hotkey: '3' },
 ]
 
 // What the pane shows, kept for the session: reopening it shows the same tab and document.
@@ -49,6 +51,12 @@ export async function showPath($: EngineInterface, path: string): Promise<Shown>
     }
   }
   return { text: `Showing ${path} in the kaizen pane.` }
+}
+
+export async function showTab($: EngineInterface, next: Tab): Promise<void> {
+  tab = next
+  await openPane($)
+  await $.ui.invalidate('ui.render')
 }
 
 export async function openPane($: EngineInterface): Promise<void> {
@@ -97,8 +105,20 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
   }
 }
 
+// The PR and Issue tabs keep what they fetched: r fetches again.
+function refreshButton($: EngineInterface, e: RenderInput, refresh: () => void): RenderElement {
+  const { Button } = $.ui.resolve(e)
+  const onPress = () => {
+    refresh()
+    void $.ui.invalidate('ui.render')
+  }
+  return Button({ key: 'refresh', label: 'Refresh', hotkey: 'r', plain: true, dimColor: true, onPress })
+}
+
 async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
-  return tab === 'docs' ? docsTab($, e, columns) : renderChanges($, e)
+  if (tab === 'docs') return docsTab($, e, columns)
+  if (tab === 'changes') return renderChanges($, e)
+  return [refreshButton($, e, refreshPr), ...(await renderPr($, e))]
 }
 
 export function registerPane(on: On): void {
