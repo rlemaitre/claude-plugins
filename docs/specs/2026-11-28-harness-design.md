@@ -304,9 +304,14 @@ mod API's `Markdown`, `Code` with diffs, and `Image` elements): no HTML, no brow
   the default app", opened only when Raph presses it. This absorbs md-show and kitty-image.
 - **Changes:** the files the session changed (its edits and writes, and the tracked files a shell command changed) and
   the commits it made, newest first; choosing one shows its diff.
-- **PR** and **Issue** (change 0004): the current branch's PR and the issue being worked on, from CLI data
-  (`gh pr view --json`, `gh issue view --json`, Linear's API), so the CLI-first rule holds.
-- **Opening it:** `/kaizen show [file]` for Raph, and kaizen's `show` tool for Claude.
+- **PR** (change 0004): the current branch's PR from `gh pr view --json`: title, state, link, description, checks
+  (failed first), and reviews and comments newest first. Diffs stay in Changes.
+- **Issue** (change 0004): the issue being worked on, from `gh issue view --json` or `linear-cli` (`issues get`,
+  `comments list`), so the CLI-first rule holds and no token passes through kaizen. Which issue, in this order: the one
+  Raph names (`/kaizen show issue RAP-123`, `#42` or a URL); else the first the PR closes; else the branch's (the one
+  `linear-cli context` finds, or a GitHub number starting the branch name).
+- Both fetch once, never holding up the pane, and keep what they got until Raph presses `r` or the branch changes.
+- **Opening it:** `/kaizen show [file | pr | issue [ref]]` for Raph, and kaizen's `show` tool for Claude.
 - The terminal-browser plugin stays for public web pages.
 
 ### 6.4 Memory
