@@ -41,7 +41,7 @@ test('splitDocument cuts text at pictures and Mermaid blocks', () => {
 
 test('a Markdown file draws under its path', async ($, on) => {
   files(on as never, { '/repo/plan.md': '# Plan\n\nShip it.' })
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/plan.md' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(await ui.find({ type: 'Text', text: '/repo/plan.md' })).toBeDefined()
   expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('Ship it.')
@@ -50,7 +50,7 @@ test('a Markdown file draws under its path', async ($, on) => {
 
 test('a PNG link draws as an Image, relative to the document', async ($, on) => {
   files(on as never, { '/repo/doc.md': 'See ![chart](img/chart.png)', '/repo/img/chart.png': PNG })
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/doc.md' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/doc.md' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const image = await ui.find({ type: 'Image' })
   expect(image?.props.source).toEqual({ png: PNG })
@@ -61,7 +61,7 @@ test('a PNG link draws as an Image, relative to the document', async ($, on) => 
 test('a Mermaid block converts to a PNG', async ($, on) => {
   files(on as never, { '/repo/flow.md': '```mermaid\ngraph TD; A-->B\n```' })
   on('process.run', () => ({ value: { ...RAN, exitCode: 0, stdout: PNG } }))
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/flow.md' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/flow.md' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect((await ui.find({ type: 'Image' }))?.props.source).toEqual({ png: PNG })
   await ui.unmount()
@@ -70,7 +70,7 @@ test('a Mermaid block converts to a PNG', async ($, on) => {
 test('a Mermaid block that fails to convert shows its source', async ($, on) => {
   files(on as never, { '/repo/flow2.md': '```mermaid\ngraph LR; X-->Y\n```' })
   on('process.run', () => ({ value: { ...RAN, exitCode: 1, stdout: '' } }))
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/flow2.md' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/flow2.md' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect((await ui.find({ type: 'Code' }))?.props.source).toBe('graph LR; X-->Y')
   await ui.unmount()
@@ -81,7 +81,7 @@ test('an SVG that fails to convert shows its alt text', async ($, on) => {
   on('process.run', () => {
     throw new Error('rsvg-convert: not found')
   })
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/d.md' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/d.md' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(await ui.find({ type: 'Text', text: /the logo/ })).toBeDefined()
   expect(await ui.find({ type: 'Image' })).toBeUndefined()
@@ -90,7 +90,7 @@ test('an SVG that fails to convert shows its alt text', async ($, on) => {
 
 test('a PNG file on its own draws as an Image with its name', async ($, on) => {
   files(on as never, { '/repo/chart.png': PNG })
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/chart.png' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/chart.png' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect((await ui.find({ type: 'Image' }))?.props.alt).toBe('chart.png')
   await ui.unmount()
@@ -98,8 +98,8 @@ test('a PNG file on its own draws as an Image with its name', async ($, on) => {
 
 test('a missing file is refused and the pane keeps its document', async ($, on) => {
   files(on as never, { '/repo/plan.md': '# Plan' })
-  await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/plan.md' } })
-  const ran = await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/nope.md' } })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
+  const ran = await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/nope.md' })
   expect(ran.deny).toContain('not found')
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(await ui.find({ type: 'Text', text: '/repo/plan.md' })).toBeDefined()
@@ -113,7 +113,7 @@ test('a PDF offers the default app, and opens only when pressed', async ($, on) 
     runs.push([...e.argv])
     return { value: { ...RAN, exitCode: 0, stdout: '' } }
   })
-  const ran = await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/report.pdf' } })
+  const ran = await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/report.pdf' })
   expect(JSON.stringify(ran)).toContain('default app')
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(runs).toEqual([])

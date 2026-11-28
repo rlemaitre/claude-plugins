@@ -75,7 +75,7 @@ test('the show tool opens the pane on Docs', async ($, on) => {
   })
   on('fs.read', () => ({ value: '# Plan' }))
   on('fs.stat', () => ({ value: { kind: 'file', size: 6, mtimeMs: 0, isLink: false } }))
-  const ran = await $.tool.call({ tool: 'mcp__kaizen__show', input: { path: '/repo/plan.md' } })
+  const ran = await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
   expect(opened).toHaveLength(1)
   expect(ran.deny).toBeUndefined()
 })

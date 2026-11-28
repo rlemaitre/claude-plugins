@@ -1,5 +1,6 @@
 import type { Register } from 'claude-code'
 
+import { startChanges } from './changes'
 import { doctorReport, USAGE } from './doctor'
 import { guardVerdict } from './guards'
 import { openPane, registerPane, SHOW_SPEC, showPath } from './pane'
@@ -12,6 +13,7 @@ export const register: Register = on => {
       argumentHint: '[doctor | show [file]]',
     })
     await $.tool.register(SHOW_SPEC)
+    await startChanges($, e.cwd)
     return next(e)
   })
 

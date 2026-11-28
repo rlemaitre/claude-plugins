@@ -1,5 +1,6 @@
 import type { EngineInterface, On, RenderElement, RenderInput } from 'claude-code'
 
+import { renderChanges, trackCall } from './changes'
 import { kindOf, renderDoc } from './docs'
 
 export const PANE = 'kaizen'
@@ -95,16 +96,23 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
 }
 
 async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
-  const { Text } = $.ui.resolve(e)
-  return tab === 'docs' ? docsTab($, e, columns) : [Text({ dimColor: true, children: ['No changes yet.'] })]
+  return tab === 'docs' ? docsTab($, e, columns) : renderChanges($, e)
 }
 
 export function registerPane(on: On): void {
   on('tool.call', { tool: SHOW_TOOL }, async ($, e) => {
-    const path = (e.input as { path?: unknown }).path
+    // A tool's arguments arrive at the top level of the event.
+    const path = (e as { path?: unknown }).path
     if (typeof path !== 'string' || !path.startsWith('/')) return { deny: 'kaizen show: pass an absolute path' }
     const shown = await showPath($, path)
     return shown.isError ? { deny: shown.text } : { result: shown.text }
+  })
+
+  // Every tool call: note the files it changed, once it ran.
+  on('tool.call', async ($, e, next) => {
+    const ran = await next(e)
+    if (ran.deny === undefined && ran.isError !== true) await trackCall($, String(e.tool), e)
+    return ran
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {

@@ -17,11 +17,11 @@
 
 ## 3. Changes tab
 
-- [ ] 3.1 Write tests: an Edit and a Write add their files, newest first; a Bash call that changes a tracked file adds
+- [x] 3.1 Write tests: an Edit and a Write add their files, newest first; a Bash call that changes a tracked file adds
   it; choosing a file draws its `git diff HEAD` as a diff; an untracked file draws as all-added; outside git the list
   stays and says diffs and commits need git; commits made since the session started, on any branch, are listed newest
   first and choosing one draws its diff per file; and verify they fail
-- [ ] 3.2 Implement the Changes tab and verify the tests pass
+- [x] 3.2 Implement the Changes tab and verify the tests pass
 
 ## 4. Rules, design and version
 
