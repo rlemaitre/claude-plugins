@@ -2,16 +2,32 @@ import type { Register } from 'claude-code'
 
 import { doctorReport, USAGE } from './doctor'
 import { guardVerdict } from './guards'
+import { openPane, registerPane, SHOW_SPEC, showPath } from './pane'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'kaizen', description: 'kaizen: doctor', argumentHint: '[doctor]' })
+    await $.command.register({
+      name: 'kaizen',
+      description: 'kaizen: doctor, show',
+      argumentHint: '[doctor | show [file]]',
+    })
+    await $.tool.register(SHOW_SPEC)
     return next(e)
   })
 
-  on('command.run', { command: 'kaizen' }, async ($, e) => ({
-    text: e.args.trim() === 'doctor' ? await doctorReport($) : USAGE,
-  }))
+  on('command.run', { command: 'kaizen' }, async ($, e) => {
+    const [sub] = e.args.trim().split(/\s+/)
+    if (sub === 'doctor') return { text: await doctorReport($) }
+    if (sub === 'show') {
+      const file = e.args.trim().slice('show'.length).trim()
+      if (file) return { text: await showPath($, file) }
+      await openPane($)
+      return { text: 'kaizen pane opened.' }
+    }
+    return { text: USAGE }
+  })
+
+  registerPane(on)
 
   on('tool.check', { tool: 'Bash' }, async ($, e, next) => {
     const command = (e.input as { command?: unknown } | undefined)?.command

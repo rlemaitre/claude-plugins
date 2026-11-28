@@ -2,7 +2,7 @@ import type { EngineInterface } from 'claude-code'
 
 import { readRules, RULES_PATH } from './rules'
 
-export const USAGE = 'Usage: /kaizen doctor'
+export const USAGE = 'Usage: /kaizen doctor, or /kaizen show [file]'
 
 async function version($: EngineInterface): Promise<string> {
   const manifest = await $.fs.read(`${$.plugin.root}/.claude-plugin/plugin.json`)

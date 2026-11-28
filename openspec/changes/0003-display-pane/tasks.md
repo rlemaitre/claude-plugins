@@ -2,9 +2,9 @@
 
 ## 1. The pane and its tabs
 
-- [ ] 1.1 Write mod tests (`claude-code/testing`, `$.ui.mount`): `/kaizen show` opens a pane titled `kaizen` on Docs;
+- [x] 1.1 Write mod tests (`claude-code/testing`, `$.ui.mount`): `/kaizen show` opens a pane titled `kaizen` on Docs;
   pressing `2` shows Changes and marks it open; reopening keeps the tab; and verify they fail
-- [ ] 1.2 Implement the pane, the tab row, `/kaizen show [file]` and the `show` tool, check how a tall tree scrolls,
+- [x] 1.2 Implement the pane, the tab row, `/kaizen show [file]` and the `show` tool, check how a tall tree scrolls,
   and verify the tests, the type-check and `claude plugin validate` pass
 
 ## 2. Docs tab
