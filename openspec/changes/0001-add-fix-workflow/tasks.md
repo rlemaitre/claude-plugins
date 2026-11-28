@@ -22,11 +22,11 @@
 
 ## 3. Routing and the Fix skill
 
-- [ ] 3.1 Extend `tests/kaizen_test.sh` (`## Routing` is a heading of `core.md`; `skills/fix/SKILL.md`'s description
+- [x] 3.1 Extend `tests/kaizen_test.sh` (`## Routing` is a heading of `core.md`; `skills/fix/SKILL.md`'s description
   starts with `Use when`) and verify it fails
-- [ ] 3.2 Write the `## Routing` section of `rules/core.md` per `specs/routing`, and verify `tests/kaizen_test.sh` stays
+- [x] 3.2 Write the `## Routing` section of `rules/core.md` per `specs/routing`, and verify `tests/kaizen_test.sh` stays
   under its 2,500-word cap
-- [ ] 3.3 Write `skills/fix/SKILL.md` per `specs/fix-workflow` and design.md, bump `plugin.json` to `0.4.0`, and verify
+- [x] 3.3 Write `skills/fix/SKILL.md` per `specs/fix-workflow` and design.md, bump `plugin.json` to `0.4.0`, and verify
   `tests/kaizen_test.sh` and `claude plugin validate plugins/kaizen` pass, with the validator listing the `fix` skill
 
 ## 4. Evals

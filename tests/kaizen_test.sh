@@ -42,7 +42,7 @@ else
   fail "NOTICE.md credits i-have-adhd"
 fi
 
-for heading in "## Asking" "## Simplicity" "## Enforcement" "## Work" "## Git and PRs" "## Code intelligence" "## Memory" \
+for heading in "## Asking" "## Routing" "## Simplicity" "## Enforcement" "## Work" "## Git and PRs" "## Code intelligence" "## Memory" \
   "## Documents and images"; do
   if grep -qxF "$heading" "$PLUGIN/rules/core.md"; then pass "core.md has $heading"; else fail "core.md has $heading"; fi
 done
@@ -51,6 +51,12 @@ if grep -qF "<type>: <description>" "$PLUGIN/rules/core.md"; then
   pass "core.md keeps the conventional-commit format"
 else
   fail "core.md keeps the conventional-commit format"
+fi
+
+if sed -n "s/^description: //p" "$PLUGIN/skills/fix/SKILL.md" 2>/dev/null | grep -q "^Use when"; then
+  pass "the fix skill's description says only when to use it"
+else
+  fail "the fix skill's description says only when to use it"
 fi
 
 exit "$failures"

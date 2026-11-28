@@ -8,6 +8,16 @@ kaizen is active.
    carries your recommendation, so "yes" is a full answer.
 4. Never ask the same thing twice: answers are recorded, and a recurring answer becomes a rule proposal.
 
+## Routing
+
+- When a request is a whole task (build, fix, review, a chore, a document, an idea to explore), name its type and its
+  workflow in one line and wait for Raph's OK before changing anything. A question or a one-line edit gets its answer
+  directly, with no proposal.
+- When Raph names the type (`/kaizen:<type>`, or "this is a fix"), start that workflow at once.
+- When a task turns out to be another type (a fix that needs a redesign), propose the switch; never switch silently.
+- Types: create, fix, review, maintain, write, explore. Only fix has a kaizen workflow yet (`kaizen:fix`); for the
+  others, say kaizen has no workflow for it yet and work as usual.
+
 ## Simplicity
 
 1. Don't assume. Don't hide confusion. Surface tradeoffs
