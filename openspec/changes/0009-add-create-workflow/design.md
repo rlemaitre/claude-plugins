@@ -43,6 +43,6 @@ the third. See proposal.md for the why; the vision is `docs/specs/2026-11-28-har
 
 - [Create overlaps Superpowers' brainstorming and writing-plans] → both stay installed until harness coverage is proven
   (design section 11, step 3); the README says which to use.
-- [Design step becomes a ceremony for small features] → routing sizing: a small feature is proposed as create only
-  when it needs a design choice; a one-line edit never is.
+- [Design step becomes a ceremony for small features] → accepted; a one-line edit is never proposed as create, and
+  Raph can turn the proposal down.
 - [Two copies of the implement text drift] → accepted; shortness over sharing.
