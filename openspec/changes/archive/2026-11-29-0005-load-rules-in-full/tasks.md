@@ -20,3 +20,7 @@
 - [x] 3.2 Clarify the `route-skips-one-line-edit` judge: an offer to commit after the fix passes, a proposal or
   question before the edit fails
 - [x] 3.3 Run the routing evals (`route-*`) and verify each scores 1.0
+
+## Workflow follow-up
+
+- Archive the change with `openspec archive 0005-load-rules-in-full --yes` once 3.3 is done.

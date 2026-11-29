@@ -342,8 +342,9 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
   rule injection, tool-call guards, slash commands, tools, panes, session measures. Bun + TypeScript scripts only where
   a mod cannot do the job. Startup times measured on this Mac: mod none, Bun 15 ms, bash + jq 12 ms, Node 28 ms,
   `uv run --script` 37 ms, Go and Scala Native binaries 3 to 4 ms but with a build step.
-- **Rule injection:** a classic `SessionStart` command hook in the plugin's `hooks/hooks.json`, beside the mod's
-  `modules`, on `startup|resume|clear|compact`, prints `rules/core.md`; its output becomes context, again after each
+- **Rule injection:** classic `SessionStart` command hooks in the plugin's `hooks/hooks.json`, beside the mod's
+  `modules`, on `startup|resume|clear|compact`, print `rules/core.md` and `rules/communication.md`, one hook per file
+  to stay under Claude Code's 10,000-character cap per hook; their output becomes context, again after each
   compaction. It is the route Superpowers uses, and it works in the Enterprise organization, where `prompt.context` and
   `prompt.compose` hooks are skipped (section 3).
 - **Guards:** `tool.check` hooks. They refuse (`deny`) what is never allowed: `git add -A`, `git add .`,
@@ -457,6 +458,10 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      through a branch named after it; `/kaizen show issue funk-6` and a GitHub URL with a `#fragment` switch the issue;
      `r` shows "Loading…", then the data; a branch without a PR says so. Known gap: HTML comments in a PR body draw as
      text.
+   - Verified 2026-11-29 on athena, kaizen 0.7.1 (change `0005-load-rules-in-full`), headless with `--plugin-dir`:
+     one `SessionStart` hook per rule file (7,354 and 6,651 characters, under Claude Code's 10,000-character cap per
+     hook); the API request holds both files whole, with no "Output too large" notice, at startup and after `/compact`.
+     Routing evals score 1.00 over 3 runs. Work Mac: not verified yet.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.
