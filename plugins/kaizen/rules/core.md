@@ -13,8 +13,8 @@ kaizen is active.
 - When a request is a whole task (build, fix, review, a chore, a document, an idea to explore), name its type and its
   workflow in one line and wait for Raph's OK before changing anything. A question or a one-line edit gets its answer
   directly, with no proposal.
-- When Raph OKs a workflow or names the type (`/kaizen:<type>`), your first action is the Skill tool
-  with `kaizen:<type>`; naming a workflow does not start it.
+- When Raph OKs a workflow or names its type, first call the Skill tool with `kaizen:<type>`, unless `/kaizen:<type>`
+  loaded it; proposing a workflow does not start it.
 - When a task turns out to be another type (a fix that needs a redesign), propose the switch; never switch silently.
 - When a question or a one-line edit turns out to need more (the page a link should point to does not exist), name
   the task's type in that reply ("this is now a create task") before asking how to proceed.
