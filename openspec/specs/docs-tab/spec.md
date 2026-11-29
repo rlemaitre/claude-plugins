@@ -62,3 +62,35 @@ macOS) and SHALL open it only when Raph asks; the tool result SHALL mention the 
 - **WHEN** Claude shows a PDF file
 - **THEN** the tab says it cannot draw it and offers "Open with the default app", and nothing opens until Raph presses
   it
+
+### Requirement: Files of an OpenSpec change
+
+When the shown document is inside an OpenSpec change (`openspec/changes/<id>/`, or `openspec/changes/archive/<id>/`
+once archived) that holds more than one Markdown file, the Docs tab SHALL list that change's Markdown files (proposal,
+design, tasks, spec deltas) and show the one Raph picks, marking the current file.
+
+#### Scenario: Reading a change
+
+- **WHEN** Claude shows a change's `design.md`
+- **THEN** the tab lists the change's other Markdown files, and pressing one shows it
+
+#### Scenario: A document outside a change
+
+- **WHEN** Claude shows a Markdown file that is not in an OpenSpec change
+- **THEN** the tab lists no other files
+
+### Requirement: Going back
+
+The Docs tab SHALL keep, for the session, the documents shown before the current one, and `h` SHALL show the previous
+one. The `h back` action SHALL be drawn only when there is a document to go back to.
+
+#### Scenario: Back to the plan
+
+- **GIVEN** Claude showed `plan.md`, then `report.md`
+- **WHEN** Raph presses `h`
+- **THEN** the tab shows `plan.md`, and `h back` is no longer drawn
+
+#### Scenario: The first document
+
+- **WHEN** Claude shows a document for the first time in the session
+- **THEN** the actions row has no `h back`

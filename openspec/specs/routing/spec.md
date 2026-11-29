@@ -30,12 +30,19 @@ A question or a one-line edit SHALL get its answer directly, with no workflow pr
 ### Requirement: Explicit routing
 
 When Raph names the type, with `/kaizen:<type>` or in words ("this is a fix"), kaizen SHALL start that workflow
-without proposing it first.
+without proposing it first. Starting a workflow SHALL begin with loading its skill, also when Raph OKs a proposed
+workflow; naming a workflow does not start it.
 
 #### Scenario: The fix command
 
 - **WHEN** Raph types `/kaizen:fix` followed by a problem
 - **THEN** the fix workflow starts at its first step
+
+#### Scenario: A proposal Raph accepts
+
+- **GIVEN** kaizen named a create task and proposed the create workflow
+- **WHEN** Raph answers with his OK
+- **THEN** the first action is loading the `kaizen:create` skill, before any plan or edit
 
 ### Requirement: Switch only with Raph's OK
 
@@ -58,8 +65,14 @@ the task's type in the reply that says so, before asking how to proceed.
 
 ### Requirement: Types with and without a workflow
 
-Fix and review (of Raph's own work) SHALL have workflows. For a type kaizen has no workflow for yet, kaizen SHALL say
-so and work as it would without kaizen.
+Fix, create (code and configuration) and review (of Raph's own work) SHALL have workflows. For a type kaizen has no
+workflow for yet, kaizen SHALL say so and work as it would without kaizen.
+
+#### Scenario: A build request
+
+- **WHEN** Raph asks to add a new command to a project
+- **THEN** the reply names it a create and proposes the create workflow
+- **AND** no file is edited before Raph agrees
 
 #### Scenario: A review request for Raph's own branch
 
