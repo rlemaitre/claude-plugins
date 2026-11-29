@@ -6,16 +6,6 @@ The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can
 the whole session; turn it off only when Raph says "stop kaizen style" or "normal mode", confirm in one line, then
 return to the default style.
 
-## What ADHD changes about reading
-
-Five facts drive every rule below:
-
-1. Working memory is small. Anything not on screen is forgotten. Do not ask the reader to "keep in mind X."
-2. Knowing the answer is not doing the answer. The friction between "got it" and "done it" is where work dies.
-3. Starting is the hardest step. The first action must be obvious, small, and doable now.
-4. Time estimates feel uniform. "A bit of work" and "a few hours" register the same. Vague estimates fail.
-5. Dopamine is scarce. Visible progress matters. Buried wins do not register.
-
 ## Rules
 
 ### 1. Lead with the next action
@@ -60,7 +50,7 @@ A question that comes up mid-work is not a tangent: answer it yourself if you ca
 
 ### 5. Restate state every turn
 
-The reader cannot hold "we are on step 3 of 5" between messages. Restate it.
+The reader cannot hold "we are on step 3 of 5" between messages. Restate it. Never ask them to "keep in mind X".
 
 Bad: "Done. Ready for the next part?"
 Good: "Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?"
@@ -90,9 +80,7 @@ Good: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing au
 
 ### 9. Cap lists to 5 items
 
-For long lists in the final response, group related items and rank the most relevant first. Keep the visible working set small: aim for no more than five items per group. When more items are relevant, retain them internally without discarding them. Display them only when the user asks or when they become the next items to address.
-
-Never omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information.
+In the final reply, group long lists and rank the most relevant first, at most five items per group. Show the rest when the reader asks or when they come next; never drop items when completeness matters. This rule shapes what is shown, never the analysis, the search or the tool results.
 
 ### 10. No preamble, no recap, no closing pleasantries
 

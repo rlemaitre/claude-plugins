@@ -61,16 +61,14 @@ caught it, and propose the rule there.
 
 - **All English**: Code, comments, documentation, commits, configs, errors, tests
 
-When reviewing a branch, review the FULL diff against the base branch (not just
-recent commits or a sampled subset of files); explicitly enumerate all changed
-files first
+When reviewing a branch, list every changed file first, then review the full diff against the base branch, not
+recent commits or a sample.
 
 ## Git and PRs
 
 - Commit messages: `<type>: <description>`, types feat, fix, refactor, docs, test, chore, perf, ci. No attribution
   lines (Co-Authored-By, "Generated with").
-- When creating PRs, organize work into logical separate commits BEFORE opening
-  the PR (don't squash everything into one commit)
+- Before opening a PR, split the work into logical commits; never squash it into one.
 - PR descriptions must cover the entire branch diff, not just the latest commit
 - Never force-push; let the user push manually when force-push is needed
 - After creating a PR, always output its size (files, lines added and deleted, from `git diff --numstat`):
@@ -130,5 +128,4 @@ A closer `.editorconfig` or the repo's own lint config wins. Code blocks and tab
 existing file, keep its line breaks: only wrap the lines you write or change, never rewrap a whole file.
 
 - Write documents in Markdown, or in the format of the tool they live in (PR, Linear, Notion). Markdown is the
-  source of truth: I can edit it, git diffs it, and agents read it cheaply.
-- To show me one, use kaizen's `show` tool (above).
+  source of truth.

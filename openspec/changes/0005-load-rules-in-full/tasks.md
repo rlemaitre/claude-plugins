@@ -4,13 +4,13 @@
 
 - [x] 1.1 Add to `tests/kaizen_test.sh` a check that each `SessionStart` hook prints fewer than 10,000 characters, and
   verify it fails (14,005)
-- [ ] 1.2 Split the hook into one command per rule file in `hooks/hooks.json`, and verify `tests/kaizen_test.sh` passes
+- [x] 1.2 Split the hook into one command per rule file in `hooks/hooks.json`, and verify `tests/kaizen_test.sh` passes
 
 ## 2. Trim the rules
 
-- [ ] 2.1 Trim `rules/core.md` and `rules/communication.md` per proposal.md, show Raph the diff, and verify
+- [x] 2.1 Trim `rules/core.md` and `rules/communication.md` per proposal.md, show Raph the diff, and verify
   `tests/kaizen_test.sh` passes
-- [ ] 2.2 Bump `plugin.json` to `0.7.1`, and verify `claude plugin validate plugins/kaizen` passes
+- [x] 2.2 Bump `plugin.json` to `0.7.1`, and verify `claude plugin validate plugins/kaizen` passes
 
 ## 3. This Mac
 
