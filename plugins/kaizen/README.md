@@ -20,6 +20,10 @@ Skeleton. It:
 ## Workflows
 
 - `/kaizen:fix`: something is broken in an existing project.
+- `/kaizen:create`: build something new (a feature, a command, a script, a configuration): one batch of questions, 2 or
+  3 approaches with a recommendation, an OpenSpec plan in shippable increments, then test-first implementation. It
+  stops twice for you: the approach and the plan. Use it rather than Superpowers' brainstorming and writing-plans,
+  which stay installed for now. Documents and articles are not covered yet.
 - `/kaizen:review`: review your own branch against its base: 1 to 3 Opus reviewers (by diff size) read the code, then a
   numbered list of findings, each with its fix and the cheapest enforcement level. You pick which to fix, so nothing
   is edited before. Use it rather than `/pr-gate` when you want no commit restructuring or comprehension check, and
@@ -35,7 +39,7 @@ with any of the sections `## Ready`, `## Done`, `## Tracker` and `## Deploy`. Ea
 
 ## Evals
 
-`evals/` holds `claude plugin eval` cases for routing, the fix workflow and the review workflow, on a small fixture repo
+`evals/` holds `claude plugin eval` cases for routing, the fix, create and review workflows, on a small fixture repo
 (`evals/fixtures/slugify-repo.sh`). Run them from the repo root:
 
     claude plugin eval plugins/kaizen --trust-plugin --scaffold --allow-tools Write Edit Bash
