@@ -24,7 +24,7 @@ Each group is one increment, shippable alone as a commit.
 
 ## 4. Ship
 
-- [ ] 4.1 Describe the frame and keys in `plugins/kaizen/README.md`, bump `plugin.json` to `0.12.0`; verify
+- [x] 4.1 Describe the frame and keys in `plugins/kaizen/README.md`, bump `plugin.json` to `0.12.0`; verify
   `claude plugin validate .` and `claude plugin validate plugins/kaizen` pass
 - [ ] 4.2 Raph tries it in a live pane with `claude --plugin-dir plugins/kaizen`: tabs, actions, letters and `h` work
   by keyboard alone; record the run in `docs/specs/2026-11-28-harness-design.md` section 11

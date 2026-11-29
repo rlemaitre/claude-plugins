@@ -30,6 +30,14 @@ Skeleton. It:
   rather than `/code-review` when the repo has its own review rules, which `/kaizen:review` gives to every reviewer.
   Someone else's PR is not covered yet.
 
+## Pane
+
+`/kaizen show [file | pr | issue [ref]]`, or Claude's `show` tool, opens the `kaizen` pane. Every tab draws in the same
+frame: the tabs (`1 Docs`, `2 Changes`, `3 PR`, `4 Issue`), then the open tab's actions with their keys (`h back` to
+the document shown before, `o open` for a file the pane cannot draw, `r refresh` on PR and Issue, `esc close`), then
+the content. List items (an OpenSpec change's files, the files and commits in Changes) take the letters `a` to `z`,
+without `h`, `o` and `r`, drawn before each name.
+
 ## Project file
 
 A repo, or a package of a monorepo, says what ready, done, its issue tracker and deploy mean in `.claude/kaizen.md`,
