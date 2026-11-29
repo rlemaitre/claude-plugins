@@ -3,7 +3,7 @@
 ## 0. Carried over from changes 0005 and 0006 (2026-11-29)
 
 - [x] 0.1 Raph pushes `main` (11 commits from `d61278e`, kaizen 0.8.0 and this change)
-- [ ] 0.2 On the work Mac, install 0.8.0 and verify the session start shows both rule files with no "Output too large"
+- [ ] 0.2 On both Macs, install 0.9.0 and verify the session start shows both rule files with no "Output too large"
   notice, and that a resume after more than an hour gets the cache notice
 - [ ] 0.3 Optional: verify the 200k context notice live (resuming a 200k session costs about $2 of cache writes)
 
