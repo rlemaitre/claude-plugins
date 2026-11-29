@@ -44,5 +44,5 @@ gate holds.
    Run the checks of the package that changed.
    Gate: the step 2 test passes.
 
-7. **Done.** The project's Done holds. Then review and deploy as its project file says; until kaizen has its own
-   review workflow, use the review tools already installed.
+7. **Done.** The project's Done holds. Then propose `/kaizen:review` on the fix's branch, and deploy as the
+   project file says.

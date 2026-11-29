@@ -17,8 +17,8 @@ kaizen is active.
 - When a task turns out to be another type (a fix that needs a redesign), propose the switch; never switch silently.
 - When a question or a one-line edit turns out to need more (the page a link should point to does not exist), name
   the task's type in that reply ("this is now a create task") before asking how to proceed.
-- Types: create, fix, review, maintain, write, explore. Only fix has a kaizen workflow yet (`kaizen:fix`); for the
-  others, say kaizen has no workflow for it yet and work as usual.
+- Types: create, fix, review, maintain, write, explore. Fix (`kaizen:fix`) and review of Raph's own work
+  (`kaizen:review`) have workflows; for the others, say kaizen has no workflow for it yet and work as usual.
 
 ## Gates
 
