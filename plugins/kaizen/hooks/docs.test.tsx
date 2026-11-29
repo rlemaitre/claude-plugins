@@ -215,3 +215,16 @@ test('a change file pressed can be left with h', async ($, on) => {
   expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Design')
   await ui.unmount()
 })
+
+test('/kaizen show with a relative path resolves it from the session directory', async ($, on) => {
+  const dir = '/repo/openspec/changes/0004-w'
+  files(on as never, { [`${dir}/design.md`]: '# Design', [`${dir}/tasks.md`]: '# Tasks' })
+  on('session.cwd', () => ({ value: '/repo' }))
+  on('process.run', () => ({ value: { ...RAN, exitCode: 0, stdout: `${dir}/tasks.md\n${dir}/design.md\n` } }))
+  const run = { origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 160 } } as const
+  await $.command.run({ ...run, command: 'kaizen', args: 'show openspec/changes/0004-w/design.md' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: `${dir}/design.md` })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: `file-${dir}/tasks.md` })).toBeDefined()
+  await ui.unmount()
+})

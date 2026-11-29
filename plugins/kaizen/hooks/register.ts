@@ -37,7 +37,11 @@ export const register: Register = on => {
         await showTab($, 'issue')
         return { text: 'kaizen pane opened on the Issue tab.' }
       }
-      if (file) return { text: (await showPath($, file)).text }
+      // A relative path starts at the session's directory: the Docs tab needs absolute paths to find a change.
+      if (file) {
+        const path = file.startsWith('/') ? file : `${await $.session.cwd()}/${file}`
+        return { text: (await showPath($, path)).text }
+      }
       await openPane($)
       return { text: 'kaizen pane opened.' }
     }
