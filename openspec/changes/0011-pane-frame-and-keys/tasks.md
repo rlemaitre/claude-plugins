@@ -4,10 +4,10 @@ Each group is one increment, shippable alone as a commit.
 
 ## 1. The frame
 
-- [ ] 1.1 Write tests in `hooks/pane.test.tsx`: tab labels `1 Docs` to `4 Issue`, the open tab bold, the actions row
+- [x] 1.1 Write tests in `hooks/pane.test.tsx`: tab labels `1 Docs` to `4 Issue`, the open tab bold, the actions row
   (`r refresh` on PR and Issue, `o open` for a file kaizen cannot draw, `esc close` on every tab), the rule line; run
   `claude plugin test plugins/kaizen` and see them fail
-- [ ] 1.2 Draw the frame in `hooks/pane.ts` (Refresh and Open move into the actions row); verify
+- [x] 1.2 Draw the frame in `hooks/pane.ts` (Refresh and Open move into the actions row); verify
   `claude plugin test plugins/kaizen` passes
 
 ## 2. Keys for lists

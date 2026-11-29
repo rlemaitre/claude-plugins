@@ -66,17 +66,18 @@ export async function openPane($: EngineInterface): Promise<void> {
 }
 
 function tabRow($: EngineInterface, e: RenderInput): RenderElement {
-  const { Box, Button } = $.ui.resolve(e)
+  const { Box, Button, Text } = $.ui.resolve(e)
   return Box({
     flexDirection: 'row',
     columnGap: 3,
     children: TABS.map(t =>
       Button({
         key: `tab-${t.id}`,
-        label: t.label,
+        label: `${t.hotkey} ${t.label}`,
         hotkey: t.hotkey,
         plain: true,
         dimColor: tab !== t.id,
+        children: tab === t.id ? [Text({ bold: true, children: [`${t.hotkey} ${t.label}`] })] : undefined,
         onPress: () => {
           tab = t.id
           void $.ui.invalidate('ui.render')
@@ -100,15 +101,7 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
   if (docPath === undefined) return [Text({ dimColor: true, children: ['No document shown yet.'] })]
   const path = docPath
   const head = Text({ dimColor: true, children: [path] })
-  if (kindOf(path) === 'other') {
-    const open = Button({
-      key: 'open-default',
-      label: 'Open with the default app',
-      hotkey: 'o',
-      onPress: () => void $.process.run(['open', path]),
-    })
-    return [head, Text({ children: ["kaizen can't draw this file."] }), open]
-  }
+  if (kindOf(path) === 'other') return [head, Text({ children: ["kaizen can't draw this file: o opens it."] })]
   const change = await changeFiles($, path)
   const files = change
     ? [
@@ -138,21 +131,33 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
   }
 }
 
-// The PR and Issue tabs keep what they fetched: r fetches again.
-function refreshButton($: EngineInterface, e: RenderInput, refresh: () => void): RenderElement {
-  const { Button } = $.ui.resolve(e)
-  const onPress = () => {
-    refresh()
-    void $.ui.invalidate('ui.render')
+// The open tab's actions, each labelled with its key. The PR and Issue tabs keep what they fetched: r fetches again.
+function actionsRow($: EngineInterface, e: RenderInput): RenderElement {
+  const { Box, Button, Text } = $.ui.resolve(e)
+  const action = (key: string, hotkey: string, label: string, onPress: () => void) =>
+    Button({ key, label: `${hotkey} ${label}`, hotkey, plain: true, dimColor: true, onPress })
+  const out: RenderElement[] = []
+  const path = docPath
+  if (tab === 'docs' && path !== undefined && kindOf(path) === 'other') {
+    out.push(action('open-default', 'o', 'open', () => void $.process.run(['open', path])))
   }
-  return Button({ key: 'refresh', label: 'Refresh', hotkey: 'r', plain: true, dimColor: true, onPress })
+  if (tab === 'pr' || tab === 'issue') {
+    const refresh = tab === 'pr' ? refreshPr : refreshIssue
+    out.push(
+      action('refresh', 'r', 'refresh', () => {
+        refresh()
+        void $.ui.invalidate('ui.render')
+      }),
+    )
+  }
+  return Box({ flexDirection: 'row', columnGap: 3, children: [...out, Text({ dimColor: true, children: ['esc close'] })] })
 }
 
 async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
   if (tab === 'docs') return docsTab($, e, columns)
   if (tab === 'changes') return renderChanges($, e)
-  if (tab === 'pr') return [refreshButton($, e, refreshPr), ...(await renderPr($, e))]
-  return [refreshButton($, e, refreshIssue), ...(await renderIssue($, e))]
+  if (tab === 'pr') return renderPr($, e)
+  return renderIssue($, e)
 }
 
 export function registerPane(on: On): void {
@@ -177,9 +182,10 @@ export function registerPane(on: On): void {
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text } = $.ui.resolve(e)
     const columns = (e.props as { bodyColumns?: number }).bodyColumns ?? 80
+    const rule = Text({ dimColor: true, children: ['─'.repeat(columns)] })
     return Box({
       flexDirection: 'column',
-      children: [tabRow($, e), Text({ children: [' '] }), ...(await body($, e, columns))],
+      children: [tabRow($, e), actionsRow($, e), rule, ...(await body($, e, columns))],
     })
   })
 }
