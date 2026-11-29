@@ -10,9 +10,9 @@
 
 ## 2. The rule
 
-- [ ] 2.1 Add `## Sessions` to `rules/core.md` (the text Raph approved on 2026-11-29), with a test for the heading;
+- [x] 2.1 Add `## Sessions` to `rules/core.md` (the text Raph approved on 2026-11-29), with a test for the heading;
   verify every `SessionStart` hook stays under 10,000 characters
-- [ ] 2.2 Bump `plugin.json` to `0.8.0`, and verify `claude plugin validate plugins/kaizen` passes
+- [x] 2.2 Bump `plugin.json` to `0.8.0`, and verify `claude plugin validate plugins/kaizen` passes
 
 ## 3. This Mac
 

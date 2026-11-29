@@ -53,7 +53,7 @@ else
   fail "NOTICE.md credits i-have-adhd"
 fi
 
-for heading in "## Asking" "## Routing" "## Gates" "## Simplicity" "## Enforcement" "## Work" "## Git and PRs" "## Code intelligence" "## Memory" \
+for heading in "## Asking" "## Routing" "## Gates" "## Sessions" "## Simplicity" "## Enforcement" "## Work" "## Git and PRs" "## Code intelligence" "## Memory" \
   "## Documents and images"; do
   if grep -qxF "$heading" "$PLUGIN/rules/core.md"; then pass "core.md has $heading"; else fail "core.md has $heading"; fi
 done

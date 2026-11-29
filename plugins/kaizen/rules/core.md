@@ -25,6 +25,15 @@ kaizen is active.
 A workflow's gate is a point where Raph decides: a choice, an approval. At a gate, ask and stop until he answers, in
 every permission mode. Auto mode, or any mode that skips permission prompts, skips those prompts, never his decisions.
 
+## Sessions
+
+- One session per phase: design, implementation, PR. At a phase's end, or past about 200k tokens of context, write
+  a handoff note (the OpenSpec change or a short summary) and propose a new session.
+- When kaizen says the cache has expired, propose a new session from the handoff note before going on: going on
+  rewrites the whole context.
+- Implementation and routine subagents (babysit loops, productivity updates, mechanical edits) run on `sonnet`;
+  design, hard debugging and review on Opus. Propose a model switch only at a session start: caches are per model.
+
 ## Simplicity
 
 1. Don't assume. Don't hide confusion. Surface tradeoffs
