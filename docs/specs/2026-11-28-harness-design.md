@@ -482,6 +482,17 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      the pick. Raph picked none. The run found that the repo has no remote, so step 1's `git fetch origin` cannot
      run: the skill now falls back to the local default branch. Planted-bug eval scores 1.00 and routing evals 1.00
      (one flaky 0.67 on `route-grows-into-create`, then 1.00 over 3 runs). The fix step was not run live.
+   - Verified 2026-11-29 on athena, kaizen 0.11.2 (change `0009-add-create-workflow`): `/kaizen:create` on the
+     design of the kaizen pane loaded its skill, asked its questions in one batch, showed three approaches and stopped
+     until Raph chose one, wrote change `0011` and stopped until he approved it, then implemented it test first, one
+     commit per increment. The first attempt found that the workflow was named but its skill never loaded, and that the
+     Docs tab showed only `design.md` of a change (both fixed in change `0010`).
+   - Verified 2026-11-29 on athena, kaizen 0.12.0 (change `0011-pane-frame-and-keys`), with `--plugin-dir`, by Raph by
+     keyboard alone: the tab row with numbers and the open tab in bold, the actions row and rule line, a change's files
+     by letter, `h` back, the Changes tab's lettered file and its diff, `r refresh` on PR. The run found that
+     `/kaizen show` with a relative path listed no change files (fixed: the path now starts at the session's
+     directory). The pane looked dark because Claude Code's theme was unset; `/theme auto` follows the system's light
+     theme.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.

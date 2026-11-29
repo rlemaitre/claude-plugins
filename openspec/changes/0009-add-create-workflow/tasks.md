@@ -23,7 +23,7 @@
 
 - [x] 4.1 Document `/kaizen:create` in `plugins/kaizen/README.md` (when to use it rather than Superpowers'
   brainstorming), bump `plugin.json` to `0.11.0`, and verify `claude plugin validate .` passes
-- [ ] 4.2 With `claude --plugin-dir plugins/kaizen`, run `/kaizen:create` on a real small feature of one of Raph's
+- [x] 4.2 With `claude --plugin-dir plugins/kaizen`, run `/kaizen:create` on a real small feature of one of Raph's
   repos and verify the batch of questions, the approach gate and the plan gate; record it in the design document's
   section 11
 
