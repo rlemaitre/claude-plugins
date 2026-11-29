@@ -9,11 +9,14 @@
 ## 2. Trim the rules
 
 - [x] 2.1 Trim `rules/core.md` and `rules/communication.md` per proposal.md, show Raph the diff, and verify
-  `tests/kaizen_test.sh` passes
+  `tests/kaizen_test.sh` passes. Reverted: it saved about 240 tokens and dropped `route-skips-one-line-edit` from 6/7
+  to 1/9 passing runs
 - [x] 2.2 Bump `plugin.json` to `0.7.1`, and verify `claude plugin validate plugins/kaizen` passes
 
 ## 3. This Mac
 
 - [ ] 3.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify the start shows both rule files in
   full with no "Output too large" notice, also after `/compact`
-- [ ] 3.2 Run the routing evals (`route-*`) and verify each scores 1.0
+- [ ] 3.2 Clarify the `route-skips-one-line-edit` judge: an offer to commit after the fix passes, a proposal or
+  question before the edit fails
+- [ ] 3.3 Run the routing evals (`route-*`) and verify each scores 1.0

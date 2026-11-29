@@ -21,11 +21,12 @@ One hook concatenates two files whose total passes the per-hook cap.
 
 - Two `SessionStart` hooks, one per rule file, so each stays under the cap.
 - A test that each hook prints fewer than 10,000 characters.
-- A trim of both rule files: text that repeats another rule or explains a rule without changing behavior goes. The
-  meaning stays; Raph reviews the rule-text diff before it is committed.
+- The `route-skips-one-line-edit` judge passes an offer to commit made after the fix. With the full rules, the model
+  ends replies with a next action (communication rule 3), and the judge read it as asking to go ahead.
 
-Rejected: shortening both files to fit one hook (about 30% cut, meaning drifts, headroom stays thin); moving sections
-into skills (the model may not load them when needed, for about 1,700 tokens saved).
+Rejected: a trim of repeated or explanatory text (tried: about 240 tokens saved, and `route-skips-one-line-edit` fell
+from 6/7 to 1/9 passing runs); shortening both files to fit one hook (about 30% cut, meaning drifts, headroom stays
+thin); moving sections into skills (the model may not load them when needed, for about 1,700 tokens saved).
 
 ## Capabilities
 
@@ -35,5 +36,5 @@ into skills (the model may not load them when needed, for about 1,700 tokens sav
 
 ## Impact
 
-- `plugins/kaizen/hooks/hooks.json`, `plugins/kaizen/rules/*.md`, `tests/kaizen_test.sh`; version `0.7.1`.
-- Always-loaded text: about 3,500 tokens per request, against about 500 today (the preview), all of it rules.
+- `plugins/kaizen/hooks/hooks.json`, `plugins/kaizen/evals/route-skips-one-line-edit/`, `tests/kaizen_test.sh`; version `0.7.1`.
+- Always-loaded text: about 3,500 tokens per request, against about 500 before (the preview).
