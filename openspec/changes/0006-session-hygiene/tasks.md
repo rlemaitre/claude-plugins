@@ -5,7 +5,7 @@
 - [x] 1.1 Add transcript fixtures and tests to `tests/kaizen_test.sh` (3 h idle warns; 10 min idle is silent; 212k
   context warns once per session; a missing transcript is silent; the hook is registered on `UserPromptSubmit`), and
   verify they fail
-- [ ] 1.2 Write `hooks/session-check.sh` and register it in `hooks/hooks.json`, and verify `tests/kaizen_test.sh`
+- [x] 1.2 Write `hooks/session-check.sh` and register it in `hooks/hooks.json`, and verify `tests/kaizen_test.sh`
   passes
 
 ## 2. The rule
