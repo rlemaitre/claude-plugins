@@ -42,13 +42,20 @@ export function lettered(i: number, label: string): { label: string; hotkey?: st
 // What the pane shows, kept for the session: reopening it shows the same tab and document.
 let tab: Tab = 'docs'
 let docPath: string | undefined
+// The documents shown before docPath, the last one on top: h goes back.
+const history: string[] = []
+
+function showDoc(path: string): void {
+  if (docPath !== undefined && docPath !== path) history.push(docPath)
+  docPath = path
+}
 
 export type Shown = { text: string; isError?: true }
 
 export async function showPath($: EngineInterface, path: string): Promise<Shown> {
   const stat = await $.fs.stat(path).catch(() => undefined)
   if (stat?.kind !== 'file') return { text: `kaizen show: ${path} not found.`, isError: true }
-  docPath = path
+  showDoc(path)
   tab = 'docs'
   await openPane($)
   // An open pane draws only when asked: ask, now that it shows something else.
@@ -124,7 +131,7 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
               plain: true,
               dimColor: file !== path,
               onPress: () => {
-                docPath = file
+                showDoc(file)
                 void $.ui.invalidate('ui.render')
               },
             }),
@@ -146,6 +153,14 @@ function actionsRow($: EngineInterface, e: RenderInput): RenderElement {
     Button({ key, label: `${hotkey} ${label}`, hotkey, plain: true, dimColor: true, onPress })
   const out: RenderElement[] = []
   const path = docPath
+  if (tab === 'docs' && history.length > 0) {
+    out.push(
+      action('back', 'h', 'back', () => {
+        docPath = history.pop()
+        void $.ui.invalidate('ui.render')
+      }),
+    )
+  }
   if (tab === 'docs' && path !== undefined && kindOf(path) === 'other') {
     out.push(action('open-default', 'o', 'open', () => void $.process.run(['open', path])))
   }

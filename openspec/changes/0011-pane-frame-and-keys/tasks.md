@@ -18,9 +18,9 @@ Each group is one increment, shippable alone as a commit.
 
 ## 3. Back in Docs
 
-- [ ] 3.1 Write tests: show `plan.md` then `report.md`, press `h`, see `plan.md` and no `h back`; showing the same
+- [x] 3.1 Write tests: show `plan.md` then `report.md`, press `h`, see `plan.md` and no `h back`; showing the same
   path twice pushes nothing; see them fail
-- [ ] 3.2 Keep the stack and draw `h back` in `hooks/pane.ts`; verify `claude plugin test plugins/kaizen` passes
+- [x] 3.2 Keep the stack and draw `h back` in `hooks/pane.ts`; verify `claude plugin test plugins/kaizen` passes
 
 ## 4. Ship
 

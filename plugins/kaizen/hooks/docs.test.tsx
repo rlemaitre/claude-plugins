@@ -181,3 +181,37 @@ test('the files of a change take letter keys drawn before their names', async ($
   expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Tasks')
   await ui.unmount()
 })
+
+test('h goes back to the document shown before, then the back action goes away', async ($, on) => {
+  files(on as never, { '/repo/plan.md': '# Plan', '/repo/report.md': '# Report' })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/report.md' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const back = await ui.find({ type: 'Button', key: 'back' })
+  expect([back?.props.label, back?.props.hotkey]).toEqual(['h back', 'h'])
+  await ui.press({ key: 'back' })
+  expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Plan')
+  expect(await ui.find({ type: 'Button', key: 'back' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('the first document has no back action, and showing it again adds none', async ($, on) => {
+  files(on as never, { '/repo/plan.md': '# Plan' })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Button', key: 'back' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('a change file pressed can be left with h', async ($, on) => {
+  const dir = '/repo/openspec/changes/0003-z'
+  files(on as never, { [`${dir}/design.md`]: '# Design', [`${dir}/tasks.md`]: '# Tasks' })
+  on('process.run', () => ({ value: { ...RAN, exitCode: 0, stdout: `${dir}/tasks.md\n${dir}/design.md\n` } }))
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: `file-${dir}/tasks.md` })
+  await ui.press({ key: 'back' })
+  expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Design')
+  await ui.unmount()
+})
