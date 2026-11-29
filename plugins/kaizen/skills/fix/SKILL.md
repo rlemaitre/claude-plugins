@@ -35,8 +35,9 @@ gate holds.
 5. **Plan.** A one-line fix skips this step. Otherwise record the fix as an OpenSpec change, where Raph's step 4 answer
    said the specs go: `kaizen-change-id <slug>` for the id, `kaizen-openspec new change <id>`, then a `proposal.md`
    (the problem, the root cause, the chosen option), a spec delta when behavior changes, and `tasks.md`. When Raph has
-   not said yet where the specs go, ask it now, with the plan, and write the change once he answers. Show the change
-   with md-show in a split Raph can see, and stop: edit no file outside the change before he approves. For a fix
+   not said yet where the specs go, ask it now, with the plan, and write the change once he answers. Show its
+   `proposal.md` with kaizen's `show` tool (the Docs tab lists the other files), and stop: edit no file outside the
+   change before he approves. For a fix
    bigger than one line, never offer to skip the change.
    Gate: Raph approved the plan.
 

@@ -24,7 +24,8 @@ gate holds. Edit no file outside the OpenSpec change before step 3 is approved.
 3. **Plan.** Record the work as an OpenSpec change, where Raph said the specs go: `kaizen-change-id <slug>` for the
    id, `kaizen-openspec new change <id>`, then `proposal.md`, a spec delta, `design.md` (the step 2 answers and the
    choice) and `tasks.md`. Split the tasks into increments, each shippable alone as a commit or a PR, and give each
-   task a "verify" criterion. Show the change with md-show in a split Raph can see, and stop.
+   task a "verify" criterion. Show its `proposal.md` with kaizen's `show` tool (the Docs tab lists
+   the other files), and stop.
    Gate: Raph approved the plan.
 
 4. **Implement.** One task at a time. A non-trivial task gets a short plan first. Write the test and run it to see it

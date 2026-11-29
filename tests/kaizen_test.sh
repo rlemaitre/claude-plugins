@@ -118,6 +118,22 @@ else
   fail "core.md shows documents and images with kaizen's show tool"
 fi
 
+if ! grep -l "md-show" "$PLUGIN"/skills/*/SKILL.md >/dev/null; then
+  pass "no skill shows documents with md-show"
+else
+  fail "no skill shows documents with md-show"
+fi
+
+missing=""
+for grader in "$PLUGIN"/evals/*/graders/*.md; do
+  grep -q "^tool: Skill" "$grader" && ! grep -q "^input_match:" "$grader" && missing+=" ${grader#"$PLUGIN"/}"
+done
+if [[ -z "$missing" ]]; then
+  pass "every Skill grader names its skill with input_match"
+else
+  fail "every Skill grader names its skill with input_match: $missing"
+fi
+
 handoff="$(jq -c '.hooks.SessionStart[] | select(.hooks[].command | contains("handoff.sh"))' "$PLUGIN/hooks/hooks.json")"
 if [[ "$(jq -r '.matcher' <<<"$handoff" 2>/dev/null)" == "startup|clear" ]]; then
   pass "handoff.sh runs on SessionStart startup and clear only"
