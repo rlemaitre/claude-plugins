@@ -46,15 +46,6 @@ When a task turns out to be another type, kaizen SHALL propose the switch and ne
 - **WHEN** the root cause of a fix calls for redesigning a component
 - **THEN** kaizen proposes switching to create and waits for Raph's answer
 
-### Requirement: Types without a workflow yet
-
-For a type kaizen has no workflow for yet, kaizen SHALL say so and work as it would without kaizen.
-
-#### Scenario: A review request before the review workflow exists
-
-- **WHEN** Raph asks for a code review
-- **THEN** the reply says kaizen has no review workflow yet and proceeds as usual
-
 ### Requirement: Name the type when a small request grows
 
 When a request that went straight through as a question or a one-line edit turns out to need more, kaizen SHALL name
@@ -64,3 +55,18 @@ the task's type in the reply that says so, before asking how to proceed.
 
 - **WHEN** a request to fix a link finds that the target page does not exist
 - **THEN** the reply says this is now a create task (or another named type) before asking which way to go
+
+### Requirement: Types with and without a workflow
+
+Fix and review (of Raph's own work) SHALL have workflows. For a type kaizen has no workflow for yet, kaizen SHALL say
+so and work as it would without kaizen.
+
+#### Scenario: A review request for Raph's own branch
+
+- **WHEN** Raph asks to review his current branch
+- **THEN** the reply names it a review and proposes the review workflow
+
+#### Scenario: A review of someone else's PR
+
+- **WHEN** Raph asks to review a colleague's PR
+- **THEN** the reply says kaizen has no workflow for it yet and proceeds as usual
