@@ -19,12 +19,14 @@ else
       fail "SessionStart fires on $event"
     fi
   done
-  command="$(jq -r '.hooks[0].command' <<<"$entry")"
-  out="$(cd /tmp && CLAUDE_PLUGIN_ROOT="$PLUGIN" bash -c "$command")"
-  if [[ -f "$PLUGIN/rules/communication.md" && "$out" == "$(cat "$PLUGIN/rules/core.md" "$PLUGIN/rules/communication.md")" ]]; then
-    pass "the hook prints rules/core.md then rules/communication.md"
+  out=""
+  while IFS= read -r command; do
+    out+="$(cd /tmp && CLAUDE_PLUGIN_ROOT="$PLUGIN" bash -c "$command")"$'\n'
+  done < <(jq -r '.hooks[].command' <<<"$entry")
+  if [[ -f "$PLUGIN/rules/communication.md" && "$out" == "$(cat "$PLUGIN/rules/core.md")"$'\n'"$(cat "$PLUGIN/rules/communication.md")"$'\n' ]]; then
+    pass "the hooks print rules/core.md and rules/communication.md"
   else
-    fail "the hook prints rules/core.md then rules/communication.md"
+    fail "the hooks print rules/core.md and rules/communication.md"
   fi
   # Claude Code caps each hook's stdout at 10,000 characters and keeps only a 2,000-character preview above it.
   while IFS= read -r cmd; do
