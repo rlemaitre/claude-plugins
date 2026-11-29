@@ -82,6 +82,12 @@ else
   fail "the fix skill has a Plan step gated on Raph's approval"
 fi
 
+if sed -n "s/^description: //p" "$PLUGIN/skills/review/SKILL.md" 2>/dev/null | grep -q "^Use when"; then
+  pass "the review skill's description says only when to use it"
+else
+  fail "the review skill's description says only when to use it"
+fi
+
 if sed -n "/^## Routing/,/^## Gates/p" "$PLUGIN/rules/core.md" | grep -qi "turns out to need more"; then
   pass "Routing names the type when a small request grows"
 else
