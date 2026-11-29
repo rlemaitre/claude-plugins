@@ -1,6 +1,6 @@
 import type { EngineInterface, On, RenderElement, RenderInput } from 'claude-code'
 
-import { renderChanges, trackCall } from './changes'
+import { lettered, renderChanges, trackCall } from './changes'
 import { kindOf, renderDoc } from './docs'
 import { refreshIssue, renderIssue } from './issue'
 import { refreshPr, renderPr } from './pr'
@@ -30,14 +30,6 @@ const TABS: { id: Tab; label: string; hotkey: string }[] = [
   { id: 'pr', label: 'PR', hotkey: '3' },
   { id: 'issue', label: 'Issue', hotkey: '4' },
 ]
-
-// List keys: a to z without the action keys (h back, o open, r refresh). Items past the last have no key.
-const LETTERS = [...'abcdefgijklmnpqstuvwxyz']
-
-export function lettered(i: number, label: string): { label: string; hotkey?: string } {
-  const hotkey = LETTERS[i]
-  return hotkey ? { label: `${hotkey} ${label}`, hotkey } : { label }
-}
 
 // What the pane shows, kept for the session: reopening it shows the same tab and document.
 let tab: Tab = 'docs'
@@ -85,20 +77,21 @@ function tabRow($: EngineInterface, e: RenderInput): RenderElement {
   return Box({
     flexDirection: 'row',
     columnGap: 3,
-    children: TABS.map(t =>
-      Button({
+    children: TABS.map(t => {
+      const label = `${t.hotkey} ${t.label}`
+      return Button({
         key: `tab-${t.id}`,
-        label: `${t.hotkey} ${t.label}`,
+        label,
         hotkey: t.hotkey,
         plain: true,
         dimColor: tab !== t.id,
-        children: tab === t.id ? [Text({ bold: true, children: [`${t.hotkey} ${t.label}`] })] : undefined,
+        children: tab === t.id ? [Text({ bold: true, children: [label] })] : undefined,
         onPress: () => {
           tab = t.id
           void $.ui.invalidate('ui.render')
         },
-      }),
-    ),
+      })
+    }),
   })
 }
 
@@ -179,7 +172,7 @@ function actionsRow($: EngineInterface, e: RenderInput): RenderElement {
 
 async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
   if (tab === 'docs') return docsTab($, e, columns)
-  if (tab === 'changes') return renderChanges($, e, lettered)
+  if (tab === 'changes') return renderChanges($, e)
   if (tab === 'pr') return renderPr($, e)
   return renderIssue($, e)
 }

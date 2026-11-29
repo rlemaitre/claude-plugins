@@ -27,8 +27,8 @@ in a live pane (`claude --plugin-dir plugins/kaizen`).
 - **Letter keys:** a Button hotkey is one digit or one lowercase letter, and `1` to `4` are the tabs. List items take
   `a` to `z` in order, skipping the action keys `h`, `o` and `r`: 23 letters. Items past the 23rd have no key and stay
   pressable. The key is drawn before the label (`a proposal.md`), because the engine does not draw hotkeys. The
-  letters live in `pane.ts`, which passes its `lettered` function to `renderChanges` (no import cycle); Changes
-  numbers its files and commits across both lists.
+  letters live in `changes.ts`, which `pane.ts` already imports; Changes numbers its files and commits across both
+  lists.
 - **Back:** a session-long stack of shown paths in `pane.ts`. Showing another document (the `show` tool, `/kaizen
   show <file>`, a change-file press) pushes the one shown; `h` pops it. Showing the same path again pushes nothing.
   The `h back` action is drawn only when the stack is not empty.
