@@ -2,9 +2,9 @@
 
 ## 1. The skill
 
-- [ ] 1.1 Extend `tests/kaizen_test.sh` (`skills/create/SKILL.md` exists and its description starts with `Use when`)
+- [x] 1.1 Extend `tests/kaizen_test.sh` (`skills/create/SKILL.md` exists and its description starts with `Use when`)
   and verify it fails
-- [ ] 1.2 Write `skills/create/SKILL.md` per `specs/create-workflow` and design.md, and verify `tests/kaizen_test.sh`
+- [x] 1.2 Write `skills/create/SKILL.md` per `specs/create-workflow` and design.md, and verify `tests/kaizen_test.sh`
   and `claude plugin validate plugins/kaizen` pass, with the validator listing the `create` skill
 
 ## 2. Routing
