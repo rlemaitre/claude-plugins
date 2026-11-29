@@ -22,6 +22,12 @@ missed the rest.
   propose starting from it, and update or delete it once done.
 - About 20–40 tokens at session start when a note exists; the model reads the note only if Raph agrees.
 
+Fix found on 2026-11-29, before the push: a `SessionStart` or `UserPromptSubmit` hook's plain stdout goes to the model
+only, so Raph never saw these lines, nor `session-check.sh`'s cache and context warnings. Both hooks now print one
+JSON object with the same text in `systemMessage` (shown to Raph) and `hookSpecificOutput.additionalContext` (the
+model's context), one line per note joined by newlines. A toast from `register.ts` was weighed and set aside: it fades
+after 4 s, does not reach the model, and its `session.start` does not fire on `/clear`.
+
 Known limit: a note in `CLAUDE_PLUGIN_DATA` stays on its Mac. Open changes reach both Macs through git once pushed.
 
 ## Capabilities
@@ -32,5 +38,5 @@ Known limit: a note in `CLAUDE_PLUGIN_DATA` stays on its Mac. Open changes reach
 
 ## Impact
 
-- `plugins/kaizen/hooks/hooks.json`, a new hook script, `plugins/kaizen/rules/core.md`, `tests/kaizen_test.sh`;
+- `plugins/kaizen/hooks/hooks.json`, a new hook script, `plugins/kaizen/hooks/session-check.sh`, `plugins/kaizen/rules/core.md`, `tests/kaizen_test.sh`, `tests/kaizen-handoff_test.sh`;
   version `0.9.0`.

@@ -26,6 +26,16 @@
   the first reply proposes starting from it
 - [ ] 3.2 Run the routing evals (`route-*`) and verify each scores 1.0
 
+## 4. Raph sees the lines (fix, 2026-11-29)
+
+- [x] 4.1 Make `tests/kaizen-handoff_test.sh` and the `session-check.sh` tests in `tests/kaizen_test.sh` read the
+  output as hook JSON (`systemMessage` equal to `additionalContext`, the right `hookEventName`), verify they fail, and
+  commit them
+- [ ] 4.2 Make `handoff.sh` and `session-check.sh` collect their lines and print them with `jq` as that JSON, nothing
+  when there is none, and verify both test files pass
+- [ ] 4.3 With `claude --plugin-dir plugins/kaizen`, start a session in this repo and verify the open-change line shows
+  in the terminal
+
 ## Workflow follow-up
 
-- Archive the change with `openspec archive 0007-handoff-notes --yes` once 3.2 is done.
+- Archive the change with `openspec archive 0007-handoff-notes --yes` once 3.2 and 4.3 are done.
