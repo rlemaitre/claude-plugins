@@ -63,7 +63,7 @@ export function entryElements($: EngineInterface, e: RenderInput, entries: Entry
 export type Fetch<T> = { key?: string; promise?: Promise<T>; value?: T }
 
 export function fetchOnce<T>(cache: Fetch<T>, key: string, load: () => Promise<T>, loaded: () => void): Fetch<T> {
-  if (cache.key !== key || cache.promise === undefined) {
+  if (cache.key !== key) {
     const promise = load()
     Object.assign(cache, { key, promise, value: undefined })
     void promise.then(value => {

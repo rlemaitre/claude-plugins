@@ -3,7 +3,7 @@ import type { EngineInterface, RenderElement, RenderInput } from 'claude-code'
 import { currentBranch, repoRoot } from './changes'
 import { cliReason, drop, entryElements, fetchOnce, firstLine, json, run } from './cli'
 import type { Entry, Fetch, Ran } from './cli'
-import { prFor } from './pr'
+import { prFor, refreshPr } from './pr'
 
 export type Ref = { kind: 'github'; number: number; url?: string } | { kind: 'linear'; id: string }
 
@@ -13,11 +13,13 @@ export function parseRef(text: string): Ref | undefined {
   const ref = text.trim()
   const number = /^#?(\d+)$/.exec(ref)
   if (number) return { kind: 'github', number: Number(number[1]) }
-  if (/^[A-Z][A-Z0-9]*-\d+$/.test(ref)) return { kind: 'linear', id: ref }
-  const github = /^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/(\d+)\/?$/.exec(ref)
-  if (github) return { kind: 'github', number: Number(github[1]), url: ref }
-  const linear = /^https:\/\/linear\.app\/[^/]+\/issue\/([A-Z][A-Z0-9]*-\d+)(\/|$)/.exec(ref)
-  if (linear) return { kind: 'linear', id: linear[1]! }
+  // Linear branch names are lowercase; ids are uppercase.
+  if (/^[a-z][a-z0-9]*-\d+$/i.test(ref)) return { kind: 'linear', id: ref.toUpperCase() }
+  // A link copied from a comment carries a #fragment or a ?query: the issue's URL stops before it.
+  const github = /^(https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/(\d+))\/?(?:[?#].*)?$/.exec(ref)
+  if (github) return { kind: 'github', number: Number(github[2]), url: github[1] }
+  const linear = /^https:\/\/linear\.app\/[^/]+\/issue\/([a-z][a-z0-9]*-\d+)(?:[/?#]|$)/i.exec(ref)
+  if (linear) return { kind: 'linear', id: linear[1]!.toUpperCase() }
   return undefined
 }
 
@@ -58,14 +60,8 @@ async function loadGithub($: EngineInterface, ref: Ref & { kind: 'github' }): Pr
     date: c.createdAt ?? '',
     body: c.body ?? '',
   }))
-  const issue = {
-    id: `#${gh.number}`,
-    title: gh.title,
-    state: gh.state.toLowerCase(),
-    url: gh.url,
-    body: gh.body ?? '',
-  }
-  return { issue: { ...issue, comments } }
+  const state = gh.state.toLowerCase()
+  return { issue: { id: `#${gh.number}`, title: gh.title, state, url: gh.url, body: gh.body ?? '', comments } }
 }
 
 async function loadLinear($: EngineInterface, id: string): Promise<IssueLoad> {
@@ -79,8 +75,8 @@ async function loadLinear($: EngineInterface, id: string): Promise<IssueLoad> {
   if (!issue) return { reason: 'linear-cli printed something kaizen cannot read.' }
   const nodes = json<LinearComments>(listed)?.comments?.nodes ?? []
   const comments = nodes.map(c => ({ author: c.user?.name ?? 'unknown', date: c.createdAt ?? '', body: c.body ?? '' }))
-  const base = { id: issue.identifier, title: issue.title, url: issue.url, body: issue.description ?? '' }
-  return { issue: { ...base, state: issue.state?.name ?? '', comments } }
+  const { identifier, title, url, description } = issue
+  return { issue: { id: identifier, title, state: issue.state?.name ?? '', url, body: description ?? '', comments } }
 }
 
 function failure(cli: 'gh' | 'linear-cli', ran: Ran, what: string): IssueLoad | undefined {
@@ -114,7 +110,9 @@ async function loadIssue($: EngineInterface, branch: string): Promise<IssueLoad>
 
 const fetched: Fetch<IssueLoad> = {}
 
+// The issue may come from the PR's closing references: fetch both again.
 export function refreshIssue(): void {
+  refreshPr()
   drop(fetched)
 }
 
@@ -124,7 +122,7 @@ export async function renderIssue($: EngineInterface, e: RenderInput): Promise<R
   const branch = repoRoot() === undefined ? '' : ((await currentBranch($)) ?? '')
   if (named === undefined && branch === '')
     return line('Finding an issue needs a git branch: `/kaizen show issue <ref>`.')
-  const key = `${branch}|${named ? label(named) : ''}`
+  const key = `${branch}|${JSON.stringify(named ?? null)}`
   const { value } = fetchOnce(
     fetched,
     key,

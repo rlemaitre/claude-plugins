@@ -280,3 +280,45 @@ test('/kaizen show issue <ref> opens the Issue tab', async ($, on) => {
   expect((await ui.find({ type: 'Button', key: 'tab-issue' }))?.props.dimColor).toBe(false)
   await ui.unmount()
 })
+
+test('lowercase Linear ids and URLs with a fragment or query parse', () => {
+  expect(parseRef('rap-123')).toEqual({ kind: 'linear', id: 'RAP-123' })
+  expect(parseRef('https://github.com/octo/repo/issues/42#issuecomment-1')).toEqual({
+    kind: 'github',
+    number: 42,
+    url: 'https://github.com/octo/repo/issues/42',
+  })
+  expect(parseRef('https://github.com/octo/repo/issues/42?q=1')?.kind).toBe('github')
+  expect(parseRef('https://linear.app/ws/issue/RAP-9#comment-1')).toEqual({ kind: 'linear', id: 'RAP-9' })
+  expect(parseRef('https://github.com/octo/repo/pull/12')).toBeUndefined()
+})
+
+test('the same number in another repo is a different issue', async ($, on) => {
+  const calls = cli(on as never, {
+    ...repo('feat'),
+    'gh issue view https://github.com/other/repo/issues/5': JSON.stringify({ ...GH_ISSUE, number: 5, title: 'Other' }),
+    'gh issue view 5': JSON.stringify({ ...GH_ISSUE, number: 5, title: 'Local' }),
+  })
+  await start($, on)
+  await show($, 'show issue #5')
+  const ui = await issueTab($)
+  await show($, 'show issue https://github.com/other/repo/issues/5')
+  await settle()
+  expect(await head(ui, '#5 Other')).toBeDefined()
+  expect(calls.some(c => c.includes('other/repo/issues/5'))).toBe(true)
+  await ui.unmount()
+})
+
+test('r on the Issue tab also fetches the PR again', async ($, on) => {
+  const calls = cli(on as never, {
+    ...repo('9-other'),
+    'gh pr view': JSON.stringify(PR),
+    'gh issue view': JSON.stringify(GH_ISSUE),
+  })
+  await start($, on)
+  const ui = await issueTab($)
+  await ui.press({ key: 'refresh' })
+  await settle()
+  expect(calls.filter(c => c.includes('gh pr view'))).toHaveLength(2)
+  await ui.unmount()
+})

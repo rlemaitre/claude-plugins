@@ -37,7 +37,9 @@ export function repoRoot(): string | undefined {
 }
 
 export async function currentBranch($: EngineInterface): Promise<string | undefined> {
-  return (await git($, 'rev-parse', '--abbrev-ref', 'HEAD'))?.trim() || undefined
+  // A detached HEAD (a rebase, a tag) prints HEAD: no branch.
+  const branch = (await git($, 'rev-parse', '--abbrev-ref', 'HEAD'))?.trim()
+  return branch && branch !== 'HEAD' ? branch : undefined
 }
 
 function touch(path: string): void {

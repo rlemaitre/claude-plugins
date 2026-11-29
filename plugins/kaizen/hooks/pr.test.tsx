@@ -194,3 +194,12 @@ test('/kaizen show pr opens the PR tab', async ($, on) => {
   expect((await ui.find({ type: 'Button', key: 'tab-pr' }))?.props.dimColor).toBe(false)
   await ui.unmount()
 })
+
+test('a detached HEAD says no branch is checked out', async ($, on) => {
+  const calls = cli(on as never, { ...REPO, 'rev-parse --abbrev-ref HEAD': 'HEAD\n', 'gh pr view': GH_NO_PR })
+  await start($, on)
+  const ui = await prTab($)
+  expect(await ui.find({ type: 'Text', text: 'No branch checked out.' })).toBeDefined()
+  expect(calls.some(c => c.includes('gh pr view'))).toBe(false)
+  await ui.unmount()
+})
