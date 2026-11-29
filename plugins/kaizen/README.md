@@ -17,6 +17,15 @@ Skeleton. It:
 - answers, from a mod (a TypeScript hooks module), `/kaizen doctor` with its version, whether its rules file is
   there, and whether `gh` is found.
 
+## Workflows
+
+- `/kaizen:fix`: something is broken in an existing project.
+- `/kaizen:review`: review your own branch against its base: 1 to 3 Opus reviewers (by diff size) read the code, then a
+  numbered list of findings, each with its fix and the cheapest enforcement level. You pick which to fix, so nothing
+  is edited before. Use it rather than `/pr-gate` when you want no commit restructuring or comprehension check, and
+  rather than `/code-review` when the repo has its own review rules, which `/kaizen:review` gives to every reviewer.
+  Someone else's PR is not covered yet.
+
 ## Project file
 
 A repo, or a package of a monorepo, says what ready, done, its issue tracker and deploy mean in `.claude/kaizen.md`,
@@ -26,7 +35,7 @@ with any of the sections `## Ready`, `## Done`, `## Tracker` and `## Deploy`. Ea
 
 ## Evals
 
-`evals/` holds `claude plugin eval` cases for routing and the fix workflow, on a small fixture repo
+`evals/` holds `claude plugin eval` cases for routing, the fix workflow and the review workflow, on a small fixture repo
 (`evals/fixtures/slugify-repo.sh`). Run them from the repo root:
 
     claude plugin eval plugins/kaizen --trust-plugin --scaffold --allow-tools Write Edit Bash
