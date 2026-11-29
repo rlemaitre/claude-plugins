@@ -54,6 +54,12 @@ with any of the sections `## Ready`, `## Done`, `## Tracker` and `## Deploy`. Ea
 
 Bash-granting runs need a sandbox that can keep `~/.gnupg` out, which fails when that folder holds a symbolic link.
 
+When you add a case:
+
+- Give every tool it allows that can write a grader, Bash included (`(>>?|sed -i|tee)` in `input_match`), unless the
+  case is meant to write. A Skill grader names its skill in `input_match` (`tests/kaizen_test.sh` checks it).
+- Run it once before its change is done, and put its score in the table below.
+
 Last full run (2026-11-28, kaizen 0.5.0, 3 runs per case, capped at $6):
 
 | Case | With kaizen | Without | Δ |
