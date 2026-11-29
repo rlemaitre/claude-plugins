@@ -15,8 +15,8 @@
 
 ## 3. This Mac
 
-- [ ] 3.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify the start shows both rule files in
+- [x] 3.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify the start shows both rule files in
   full with no "Output too large" notice, also after `/compact`
-- [ ] 3.2 Clarify the `route-skips-one-line-edit` judge: an offer to commit after the fix passes, a proposal or
+- [x] 3.2 Clarify the `route-skips-one-line-edit` judge: an offer to commit after the fix passes, a proposal or
   question before the edit fails
-- [ ] 3.3 Run the routing evals (`route-*`) and verify each scores 1.0
+- [x] 3.3 Run the routing evals (`route-*`) and verify each scores 1.0
