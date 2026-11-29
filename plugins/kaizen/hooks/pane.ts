@@ -31,6 +31,14 @@ const TABS: { id: Tab; label: string; hotkey: string }[] = [
   { id: 'issue', label: 'Issue', hotkey: '4' },
 ]
 
+// List keys: a to z without the action keys (h back, o open, r refresh). Items past the last have no key.
+const LETTERS = [...'abcdefgijklmnpqstuvwxyz']
+
+export function lettered(i: number, label: string): { label: string; hotkey?: string } {
+  const hotkey = LETTERS[i]
+  return hotkey ? { label: `${hotkey} ${label}`, hotkey } : { label }
+}
+
 // What the pane shows, kept for the session: reopening it shows the same tab and document.
 let tab: Tab = 'docs'
 let docPath: string | undefined
@@ -109,10 +117,10 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
           flexDirection: 'row',
           flexWrap: 'wrap',
           columnGap: 2,
-          children: change.files.map(file =>
+          children: change.files.map((file, i) =>
             Button({
               key: `file-${file}`,
-              label: file.slice(change.dir.length + 1),
+              ...lettered(i, file.slice(change.dir.length + 1)),
               plain: true,
               dimColor: file !== path,
               onPress: () => {
@@ -150,12 +158,13 @@ function actionsRow($: EngineInterface, e: RenderInput): RenderElement {
       }),
     )
   }
-  return Box({ flexDirection: 'row', columnGap: 3, children: [...out, Text({ dimColor: true, children: ['esc close'] })] })
+  out.push(Text({ dimColor: true, children: ['esc close'] }))
+  return Box({ flexDirection: 'row', columnGap: 3, children: out })
 }
 
 async function body($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
   if (tab === 'docs') return docsTab($, e, columns)
-  if (tab === 'changes') return renderChanges($, e)
+  if (tab === 'changes') return renderChanges($, e, lettered)
   if (tab === 'pr') return renderPr($, e)
   return renderIssue($, e)
 }

@@ -51,7 +51,7 @@ test('edits and writes add their files, newest first', async ($, on) => {
   await $.tool.call({ tool: 'Write', file_path: '/repo/b.ts', content: 'z' })
   const ui = await changesTab($)
   const files = (await ui.findAll({ type: 'Button' })).filter((b: FoundElement) => b.key?.startsWith('file-'))
-  expect(files.map((b: FoundElement) => b.props.label)).toEqual(['b.ts', 'a.ts'])
+  expect(files.map((b: FoundElement) => b.props.label)).toEqual(['a b.ts', 'b a.ts'])
   await ui.unmount()
 })
 
@@ -69,7 +69,7 @@ test('a Bash call that changes a tracked file adds it', async ($, on) => {
   await $.tool.call({ tool: 'Bash', command: 'jq . b.json > t && mv t b.json' })
   const ui = await changesTab($)
   expect(await ui.find({ type: 'Button', key: 'file-0' })).toEqual(expect.objectContaining({}))
-  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('b.json')
+  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('a b.json')
   await ui.unmount()
 })
 
@@ -108,7 +108,7 @@ test('outside git the list stays and says diffs and commits need git', async ($,
   await start($, on)
   await $.tool.call({ tool: 'Write', file_path: '/tmp/notes.txt', content: 'n' })
   const ui = await changesTab($)
-  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('/tmp/notes.txt')
+  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('a /tmp/notes.txt')
   expect(await ui.find({ type: 'Text', text: /need a git repository/ })).toBeDefined()
   await ui.unmount()
 })
@@ -126,7 +126,7 @@ test('commits made since the session started are listed, and choosing one draws 
   await start($, on)
   const ui = await changesTab($)
   const commits = (await ui.findAll({ type: 'Button' })).filter((b: FoundElement) => b.key?.startsWith('commit-'))
-  expect(commits.map((b: FoundElement) => b.props.label)).toEqual(['abc1234 fix: second', 'def5678 feat: first'])
+  expect(commits.map((b: FoundElement) => b.props.label)).toEqual(['a abc1234 fix: second', 'b def5678 feat: first'])
   await ui.press({ key: 'commit-abc1234' })
   const codes = await ui.findAll({ type: 'Code' })
   expect(codes.map((c: FoundElement) => c.props.path)).toEqual(['a.ts', 'b.ts'])
@@ -138,7 +138,7 @@ test('an open pane redraws when the session changes a file', async ($, on) => {
   await start($, on)
   const ui = await changesTab($)
   await $.tool.call({ tool: 'Edit', file_path: '/repo/late.ts', old_string: 'x', new_string: 'y' })
-  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('late.ts')
+  expect((await ui.find({ type: 'Button', key: 'file-0' }))?.props.label).toBe('a late.ts')
   await ui.unmount()
 })
 
@@ -173,5 +173,34 @@ test('commits are read from local branches only, not remotes', async ($, on) => 
   const ui = await changesTab($)
   expect(logs.length).toBeGreaterThan(0)
   expect(logs.every(l => l.includes('--branches') && !l.includes('--all'))).toBe(true)
+  await ui.unmount()
+})
+
+test('files then commits take letter keys in order, skipping h, o and r', async ($, on) => {
+  git(on as never, {
+    'rev-parse --show-toplevel': '/repo\n',
+    'status --porcelain': '',
+    'log --branches': 'abc1234\tfix: second\n',
+  })
+  await start($, on)
+  await $.tool.call({ tool: 'Edit', file_path: '/repo/a.ts', old_string: 'x', new_string: 'y' })
+  await $.tool.call({ tool: 'Write', file_path: '/repo/b.ts', content: 'z' })
+  const ui = await changesTab($)
+  const keys = (await ui.findAll({ type: 'Button' }))
+    .filter((b: FoundElement) => /^(file|commit)-/.test(b.key ?? ''))
+    .map((b: FoundElement) => b.props.hotkey)
+  expect(keys).toEqual(['a', 'b', 'c'])
+  await ui.unmount()
+})
+
+test('the 24th item has no key and keeps its plain label', async ($, on) => {
+  git(on as never, { 'rev-parse --show-toplevel': '/repo\n', 'status --porcelain': '', 'log --branches': '' })
+  await start($, on)
+  for (let i = 24; i >= 1; i--) await $.tool.call({ tool: 'Write', file_path: `/repo/f${i}.ts`, content: '' })
+  const ui = await changesTab($)
+  const files = (await ui.findAll({ type: 'Button' })).filter((b: FoundElement) => b.key?.startsWith('file-'))
+  expect(files.map((b: FoundElement) => b.props.hotkey).join('')).toBe('abcdefgijklmnpqstuvwxyz')
+  expect(files[7]?.props.label).toBe('i f8.ts')
+  expect(files[23]?.props.label).toBe('f24.ts')
   await ui.unmount()
 })

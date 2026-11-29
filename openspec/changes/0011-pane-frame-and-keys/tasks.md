@@ -12,9 +12,9 @@ Each group is one increment, shippable alone as a commit.
 
 ## 2. Keys for lists
 
-- [ ] 2.1 Write tests: the change files in Docs and the files and commits in Changes carry letters `a`, `b`, … that
+- [x] 2.1 Write tests: the change files in Docs and the files and commits in Changes carry letters `a`, `b`, … that
   skip `h`, `o`, `r`, drawn before the label, and the 24th item has no key; see them fail
-- [ ] 2.2 Add the letters in `hooks/pane.ts` and `hooks/changes.ts`; verify `claude plugin test plugins/kaizen` passes
+- [x] 2.2 Add the letters in `hooks/pane.ts` and `hooks/changes.ts`; verify `claude plugin test plugins/kaizen` passes
 
 ## 3. Back in Docs
 

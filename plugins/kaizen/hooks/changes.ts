@@ -93,7 +93,12 @@ function perFile(patch: string): { path: string; diff: string }[] {
     .map(diff => ({ path: /^diff --git a\/(\S+) /.exec(diff)?.[1] ?? '', diff }))
 }
 
-export async function renderChanges($: EngineInterface, e: RenderInput): Promise<RenderElement[]> {
+// `keyed` gives the i-th item of the lists its label and letter key; the pane owns the keys.
+export async function renderChanges(
+  $: EngineInterface,
+  e: RenderInput,
+  keyed: (i: number, label: string) => { label: string; hotkey?: string },
+): Promise<RenderElement[]> {
   const { Box, Button, Code, Text } = $.ui.resolve(e)
   const pick = (next: Selected) => () => {
     selected = next
@@ -101,9 +106,10 @@ export async function renderChanges($: EngineInterface, e: RenderInput): Promise
   }
   const out: RenderElement[] = [Text({ bold: true, children: ['Files'] })]
   if (files.length === 0) out.push(Text({ dimColor: true, children: ['No changes yet.'] }))
-  files.forEach((path, i) =>
-    out.push(Button({ key: `file-${i}`, label: label(path), plain: true, onPress: pick({ kind: 'file', path }) })),
-  )
+  files.forEach((path, i) => {
+    const onPress = pick({ kind: 'file', path })
+    out.push(Button({ key: `file-${i}`, ...keyed(i, label(path)), plain: true, onPress }))
+  })
   if (root === undefined) {
     out.push(Text({ dimColor: true, children: ['Diffs and commits need a git repository.'] }))
     return out
@@ -113,10 +119,10 @@ export async function renderChanges($: EngineInterface, e: RenderInput): Promise
   const commits = log.split('\n').filter(Boolean).map(line => line.split('\t') as [string, string])
   out.push(Text({ children: [' '] }), Text({ bold: true, children: ['Commits'] }))
   if (commits.length === 0) out.push(Text({ dimColor: true, children: ['No commits yet.'] }))
-  for (const [hash, subject] of commits) {
+  commits.forEach(([hash, subject], i) => {
     const onPress = pick({ kind: 'commit', hash })
-    out.push(Button({ key: `commit-${hash}`, label: `${hash} ${subject}`, plain: true, onPress }))
-  }
+    out.push(Button({ key: `commit-${hash}`, ...keyed(files.length + i, `${hash} ${subject}`), plain: true, onPress }))
+  })
   if (selected === undefined) return out
   out.push(Text({ children: [' '] }))
   if (selected.kind === 'file') {

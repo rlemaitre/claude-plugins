@@ -159,12 +159,25 @@ test('a PNG over 2 MiB draws its alt text, not an Image', async ($, on) => {
 test('a document of an OpenSpec change offers its sibling Markdown files', async ($, on) => {
   const dir = '/repo/openspec/changes/0001-x'
   files(on as never, { [`${dir}/design.md`]: '# Design', [`${dir}/proposal.md`]: '# Proposal' })
-  on('process.run' as never, () => ({
+  on('process.run', () => ({
     value: { ...RAN, exitCode: 0, stdout: `${dir}/proposal.md\n${dir}/design.md\n` },
   }))
   await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(await ui.find({ type: 'Button', key: `file-${dir}/proposal.md` })).toBeDefined()
   expect((await ui.find({ type: 'Button', key: `file-${dir}/design.md` }))?.props.dimColor).toBe(false)
+  await ui.unmount()
+})
+
+test('the files of a change take letter keys drawn before their names', async ($, on) => {
+  const dir = '/repo/openspec/changes/0002-y'
+  files(on as never, { [`${dir}/design.md`]: '# Design', [`${dir}/tasks.md`]: '# Tasks' })
+  on('process.run', () => ({ value: { ...RAN, exitCode: 0, stdout: `${dir}/tasks.md\n${dir}/design.md\n` } }))
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const tasks = await ui.find({ type: 'Button', key: `file-${dir}/tasks.md` })
+  expect([tasks?.props.label, tasks?.props.hotkey]).toEqual(['b tasks.md', 'b'])
+  await ui.press({ key: `file-${dir}/tasks.md` })
+  expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Tasks')
   await ui.unmount()
 })
