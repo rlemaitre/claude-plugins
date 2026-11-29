@@ -461,12 +461,20 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
    - Verified 2026-11-29 on athena, kaizen 0.7.1 (change `0005-load-rules-in-full`), headless with `--plugin-dir`:
      one `SessionStart` hook per rule file (7,354 and 6,651 characters, under Claude Code's 10,000-character cap per
      hook); the API request holds both files whole, with no "Output too large" notice, at startup and after `/compact`.
-     Routing evals score 1.00 over 3 runs. Work Mac: not verified yet.
+     Routing evals score 1.00 over 3 runs. Work Mac: verified with 0.9.0, see below.
    - Verified 2026-11-29 on athena, kaizen 0.8.0 (change `0006-session-hygiene`), headless with `--plugin-dir`: a
      resumed session whose last turn was 22 hours old got `kaizen: 22 h since the last turn, the prompt cache has
      expired.` and the reply proposed a new session. Known gap: a `--fork-session` fork gets no notice, because its
      transcript file does not exist yet when `UserPromptSubmit` runs. Routing evals score 1.00 over 3 runs. Work Mac:
-     not verified yet.
+     verified with 0.9.0, see below.
+   - Verified 2026-11-29 on athena, kaizen 0.9.0 (change `0007-handoff-notes`), with `--plugin-dir`: a session
+     started in this repo while the change was open showed `kaizen: open change 0007-handoff-notes (…)` in the
+     terminal, and the first reply proposed starting from it. The run found that plain hook stdout reaches the model
+     only, so the handoff line and the cache and context warnings now print as hook JSON (`systemMessage` and
+     `additionalContext`). Routing evals score 1.0. On both Macs, kaizen 0.9.0 installed from the marketplace: the
+     session start shows both rule files with no "Output too large" notice (the 0005 check), and a resumed session
+     idle for more than an hour gets the cache notice on its first prompt, not at the resume itself (the 0006 check).
+     A session with no assistant turn gets no notice: it had no cache. The 200k context notice was not checked live.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.
