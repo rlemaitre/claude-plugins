@@ -106,6 +106,13 @@ else
   fail "core.md shows documents and images with kaizen's show tool"
 fi
 
+handoff="$(jq -c '.hooks.SessionStart[] | select(.hooks[].command | contains("handoff.sh"))' "$PLUGIN/hooks/hooks.json")"
+if [[ "$(jq -r '.matcher' <<<"$handoff" 2>/dev/null)" == "startup|clear" ]]; then
+  pass "handoff.sh runs on SessionStart startup and clear only"
+else
+  fail "handoff.sh runs on SessionStart startup and clear only"
+fi
+
 # The UserPromptSubmit hook reads the transcript: each assistant entry has a timestamp and a usage.
 check="$(jq -r '.hooks.UserPromptSubmit[0].hooks[0].command // empty' "$PLUGIN/hooks/hooks.json")"
 if [[ "$check" == *session-check.sh* ]]; then
