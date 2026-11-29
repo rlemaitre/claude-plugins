@@ -20,6 +20,8 @@ cache-write tokens add up to the context size.
 - A classic `UserPromptSubmit` hook (`hooks/session-check.sh`, bash and jq) that reads the transcript and adds one line
   to the context only when a threshold is passed: more than an hour since the last assistant turn (each time), or a
   context of 200k tokens or more (once per session, remembered in `CLAUDE_PLUGIN_DATA`).
+- Known gap: a forked session (`--fork-session`) gets no notice, since its transcript file does not exist yet when
+  the hook runs.
 - Tests on transcript fixtures, which also pin the transcript fields the hook reads (the format is not a documented
   contract).
 

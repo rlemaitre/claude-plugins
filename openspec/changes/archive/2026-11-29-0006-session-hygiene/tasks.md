@@ -16,9 +16,10 @@
 
 ## 3. This Mac
 
-- [ ] 3.1 With `claude --plugin-dir plugins/kaizen`, fork a session whose last turn is more than an hour old, and verify
-  the reply quotes the kaizen notice and proposes a new session
-- [ ] 3.2 Run the routing evals (`route-*`) and verify each scores 1.0
+- [x] 3.1 With `claude --plugin-dir plugins/kaizen`, resume a session whose last turn is more than an hour old, and
+  verify the reply gets the kaizen notice and proposes a new session. A fork (`--fork-session`) gets no notice: its
+  transcript file does not exist yet when `UserPromptSubmit` runs (known gap)
+- [x] 3.2 Run the routing evals (`route-*`) and verify each scores 1.0
 
 ## Workflow follow-up
 
