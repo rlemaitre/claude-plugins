@@ -24,7 +24,7 @@
 
 - [x] 3.1 With `claude --plugin-dir plugins/kaizen`, start a session in this repo while this change is open, and verify
   the first reply proposes starting from it
-- [ ] 3.2 Run the routing evals (`route-*`) and verify each scores 1.0
+- [x] 3.2 Run the routing evals (`route-*`) and verify each scores 1.0
 
 ## 4. Raph sees the lines (fix, 2026-11-29)
 
