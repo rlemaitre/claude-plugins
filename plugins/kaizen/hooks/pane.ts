@@ -86,8 +86,17 @@ function tabRow($: EngineInterface, e: RenderInput): RenderElement {
   })
 }
 
+// The Markdown files of the OpenSpec change the shown document belongs to: proposal, design, tasks and spec deltas.
+async function changeFiles($: EngineInterface, path: string): Promise<{ dir: string; files: string[] } | undefined> {
+  const dir = /^(.*\/openspec\/changes\/[^/]+)\//.exec(path)?.[1]
+  if (!dir) return undefined
+  const ran = await $.process.run(['find', dir, '-name', '*.md'], { timeoutMs: 5_000 }).catch(() => undefined)
+  const files = ran?.exitCode === 0 ? ran.stdout.split('\n').filter(Boolean).sort() : []
+  return files.length > 1 ? { dir, files } : undefined
+}
+
 async function docsTab($: EngineInterface, e: RenderInput, columns: number): Promise<RenderElement[]> {
-  const { Button, Text } = $.ui.resolve(e)
+  const { Box, Button, Text } = $.ui.resolve(e)
   if (docPath === undefined) return [Text({ dimColor: true, children: ['No document shown yet.'] })]
   const path = docPath
   const head = Text({ dimColor: true, children: [path] })
@@ -100,8 +109,30 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
     })
     return [head, Text({ children: ["kaizen can't draw this file."] }), open]
   }
+  const change = await changeFiles($, path)
+  const files = change
+    ? [
+        Box({
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          columnGap: 2,
+          children: change.files.map(file =>
+            Button({
+              key: `file-${file}`,
+              label: file.slice(change.dir.length + 1),
+              plain: true,
+              dimColor: file !== path,
+              onPress: () => {
+                docPath = file
+                void $.ui.invalidate('ui.render')
+              },
+            }),
+          ),
+        }),
+      ]
+    : []
   try {
-    return [head, ...(await renderDoc($, e, path, columns))]
+    return [head, ...files, ...(await renderDoc($, e, path, columns))]
   } catch {
     return [head, Text({ children: ['This file can no longer be read.'] })]
   }

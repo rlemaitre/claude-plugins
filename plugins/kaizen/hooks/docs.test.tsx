@@ -155,3 +155,16 @@ test('a PNG over 2 MiB draws its alt text, not an Image', async ($, on) => {
   expect(await ui.find({ type: 'Text', text: /huge\.png/ })).toBeDefined()
   await ui.unmount()
 })
+
+test('a document of an OpenSpec change offers its sibling Markdown files', async ($, on) => {
+  const dir = '/repo/openspec/changes/0001-x'
+  files(on as never, { [`${dir}/design.md`]: '# Design', [`${dir}/proposal.md`]: '# Proposal' })
+  on('process.run' as never, () => ({
+    value: { ...RAN, exitCode: 0, stdout: `${dir}/proposal.md\n${dir}/design.md\n` },
+  }))
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Button', key: `file-${dir}/proposal.md` })).toBeDefined()
+  expect((await ui.find({ type: 'Button', key: `file-${dir}/design.md` }))?.props.dimColor).toBe(false)
+  await ui.unmount()
+})
