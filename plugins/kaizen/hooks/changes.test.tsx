@@ -176,7 +176,7 @@ test('commits are read from local branches only, not remotes', async ($, on) => 
   await ui.unmount()
 })
 
-test('files then commits take letter keys in order, skipping h, o and r', async ($, on) => {
+test('files then commits take letter keys in order', async ($, on) => {
   git(on as never, {
     'rev-parse --show-toplevel': '/repo\n',
     'status --porcelain': '',
