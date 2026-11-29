@@ -9,12 +9,13 @@ Review Raph's own branch the same careful way each time. Raph is the author, so 
 at a gate: do not start the next step before its gate holds. Edit no file before step 4.
 
 1. **Context.** Find the base: the base of the branch's open PR (`gh pr view --json baseRefName`), else the repo's
-   default branch. Run `git fetch origin <base>`. The diff is `origin/<base>...HEAD` plus uncommitted changes: list
-   them and include them, never stash. When the current branch is the default branch with nothing ahead of origin,
-   say there is nothing to review and stop. Run `kaizen-project` and keep its Done and checks. Read the repo's own
-   review rules (`.claude/skills/*review*`, `.claude/rules/`, `REVIEW.md`, a review checklist in `CLAUDE.md`): the
-   repo's checklist wins. List every changed file first, then count the changed lines outside tests, docs and
-   generated files with `git diff --numstat`.
+   default branch. Run `git fetch origin <base>`; with no remote, use the local base branch instead. The diff is
+   `origin/<base>...HEAD` (`<base>...HEAD` with no remote) plus uncommitted changes: list them and include them, never
+   stash. When the current branch is the default branch with nothing ahead of origin, say there is nothing to review
+   and stop. Run `kaizen-project` and keep its Done and checks. Read the repo's own review rules
+   (`.claude/skills/*review*`, `.claude/rules/`, `REVIEW.md`, a review checklist in `CLAUDE.md`): the repo's checklist
+   wins. List every changed file first, then count the changed lines outside tests, docs and generated files with `git
+   diff --numstat`.
    Gate: you listed every changed file and know the base, the rules and the line count.
 
 2. **Agent review.** Under 100 changed lines, run one reviewer covering every angle. From 100 lines, run three in

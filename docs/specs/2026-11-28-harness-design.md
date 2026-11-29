@@ -475,6 +475,13 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      session start shows both rule files with no "Output too large" notice (the 0005 check), and a resumed session
      idle for more than an hour gets the cache notice on its first prompt, not at the resume itself (the 0006 check).
      A session with no assistant turn gets no notice: it had no cache. The 200k context notice was not checked live.
+   - Verified 2026-11-29 on athena, kaizen 0.10.0 (change `0008-add-review-workflow`), with `--plugin-dir`:
+     `/kaizen:review` on a branch of one of Raph's repos (70 files, about 2,700 non-test lines) ran three
+     Opus reviewers in parallel, merged 18 reports into 16 numbered findings (2 dropped as already ruled in the
+     project's notes), showed the 5 most severe with their fixes and enforcement levels, and edited nothing before
+     the pick. Raph picked none. The run found that the repo has no remote, so step 1's `git fetch origin` cannot
+     run: the skill now falls back to the local default branch. Planted-bug eval scores 1.00 and routing evals 1.00
+     (one flaky 0.67 on `route-grows-into-create`, then 1.00 over 3 runs). The fix step was not run live.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.

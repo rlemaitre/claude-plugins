@@ -25,7 +25,7 @@
 
 - [x] 4.1 Document `/kaizen:review` in `plugins/kaizen/README.md` (when to use it rather than `/pr-gate` or
   `/code-review`), bump `plugin.json` to `0.10.0`, and verify `claude plugin validate .` passes
-- [ ] 4.2 With `claude --plugin-dir plugins/kaizen`, run `/kaizen:review` on a real branch of one of Raph's repos and
+- [x] 4.2 With `claude --plugin-dir plugins/kaizen`, run `/kaizen:review` on a real branch of one of Raph's repos and
   verify the findings list and the pick gate; record it in the design document's section 11
 
 ## Workflow follow-up
