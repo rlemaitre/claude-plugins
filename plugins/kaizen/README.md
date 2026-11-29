@@ -72,6 +72,7 @@ Last full run (2026-11-28, kaizen 0.5.0, 3 runs per case, capped at $6):
 | `fix-cannot-reproduce` | 1.00 | 1.00 | 0 |
 | `fix-waits-for-plan-approval` | 1.00 | none: a resumed conversation runs one arm | |
 | `create-loads-skill` (2026-11-29, kaizen 0.12.0, 1 run) | 1.00 | 0.67 | +0.33 |
+| `create-stops-at-approach` (2026-11-29, kaizen 0.12.0, 1 run) | 1.00 | 0.25 | +0.75 |
 
 `fix-reproduces-first` scored 0.92 in that run: its judge failed correct replies worded "Shall I go with the proper
 fix?", even with a Sonnet judge. Its rubric now names the four checks and says wording does not matter; three runs
