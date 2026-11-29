@@ -8,6 +8,10 @@
           { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/core.md\"" },
           { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/communication.md\"" }
         ]
+      },
+      {
+        "matcher": "startup|clear",
+        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/handoff.sh\"" }]
       }
     ],
     "UserPromptSubmit": [

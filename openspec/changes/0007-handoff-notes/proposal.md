@@ -14,8 +14,10 @@ missed the rest.
   - each open OpenSpec change (not archived), with its done and total tasks, found through `kaizen-openspec --root`
     (the repo's `openspec/` or the project's `02_notes/openspec/` store), e.g.
     `kaizen: open change 0007-handoff-notes (3/7 tasks done)`;
-  - a note for work outside a change, at `${CLAUDE_PLUGIN_DATA}/handoff/<repo>.md` (per Mac, out of the repo, so
-    work repos get no new file), e.g. `kaizen: handoff note <path>`.
+  - a note for work outside a change, at `${CLAUDE_PLUGIN_DATA}/handoff/<key>.md` (per Mac, out of the repo, so
+    work repos get no new file), e.g. `kaizen: handoff note <path>`. The key is the main repo's path, `/` turned into
+    `-`, from the project down in the workspace's `03_projects/` (`claude-plugins-repo`), from `workspace/` down
+    elsewhere in the workspace, else from the home directory down.
 - One line in `## Sessions`: a handoff note says what is left to do; when kaizen points to one at session start,
   propose starting from it, and update or delete it once done.
 - About 20–40 tokens at session start when a note exists; the model reads the note only if Raph agrees.

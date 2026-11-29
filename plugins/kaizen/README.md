@@ -12,6 +12,8 @@ Skeleton. It:
   reply style, adapted from i-have-adhd: see `NOTICE.md`) from a classic `SessionStart` hook, so the rules reach every
   conversation, again after each compaction, including in Team and Enterprise organizations, whose security plugin
   skips a mod's prompt hooks;
+- points, at session start, to each open OpenSpec change and to the repo's handoff note in
+  `${CLAUDE_PLUGIN_DATA}/handoff/` (`hooks/handoff.sh`);
 - answers, from a mod (a TypeScript hooks module), `/kaizen doctor` with its version, whether its rules file is
   there, and whether `gh` is found.
 
@@ -78,5 +80,6 @@ Claude Code 2.1.311 or later (mods load with no setting there).
 
     claude plugin test plugins/kaizen        # mod tests
     tests/kaizen_test.sh                     # SessionStart hook tests
+    tests/kaizen-handoff_test.sh             # handoff note hook tests
     claude plugin validate plugins/kaizen    # what the engine will load or refuse
     claude --plugin-dir plugins/kaizen       # a session with this folder loaded

@@ -47,6 +47,7 @@ To sync a plugin:
     tests/worktree-sessions_test.sh
     tests/pr-flow_test.sh
     tests/kaizen_test.sh
+    tests/kaizen-handoff_test.sh
     tests/kaizen-project_test.sh
     tests/kaizen-openspec_test.sh
     tests/kaizen-change-id_test.sh

@@ -33,6 +33,8 @@ every permission mode. Auto mode, or any mode that skips permission prompts, ski
   rewrites the whole context.
 - Implementation and routine subagents (babysit loops, productivity updates, mechanical edits) run on `sonnet`;
   design, hard debugging and review on Opus. Propose a model switch only at a session start: caches are per model.
+- A handoff note says what is left to do. When kaizen points to one at session start, propose starting from it;
+  update or delete it once that work is done.
 
 ## Simplicity
 
@@ -93,8 +95,6 @@ files first
 
 Prefer LSP over Grep/Glob/Read to understand code: it gives exact results, Grep gives text matches.
 
-- `goToDefinition` / `goToImplementation`, `findReferences`, `workspaceSymbol`, `documentSymbol`, `hover`,
-  `incomingCalls` / `outgoingCalls`
 - Before renaming or changing a function signature, run `findReferences` to find every call site.
 - Use Grep/Glob for discovery (finding files, comments, strings, config values); then navigate inside a file with LSP
   instead of reading it whole.
@@ -140,4 +140,3 @@ existing file, keep its line breaks: only wrap the lines you write or change, ne
 
 - Write documents in Markdown, or in the format of the tool they live in (PR, Linear, Notion). Markdown is the
   source of truth: I can edit it, git diffs it, and agents read it cheaply.
-- To show me one, use kaizen's `show` tool (above).
