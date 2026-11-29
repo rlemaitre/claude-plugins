@@ -131,7 +131,16 @@ transcript() { # minutes ago, context tokens
 }
 session_check() { # session id
   jq -nc --arg t "$work/t.jsonl" --arg s "$1" '{transcript_path: $t, session_id: $s}' |
-    CLAUDE_PLUGIN_DATA="$work/data" bash "$PLUGIN/hooks/session-check.sh" 2>&1 || true
+    CLAUDE_PLUGIN_DATA="$work/data" bash "$PLUGIN/hooks/session-check.sh" 2>&1 | message || true
+}
+# The hook prints JSON: one message, shown to Raph (systemMessage) and added to Claude's context (additionalContext).
+# message prints that message, or "not hook JSON: <output>" when it is not that JSON.
+message() {
+  local out
+  out="$(cat)"
+  [[ -n "$out" ]] || return 0
+  jq -er 'select(.hookSpecificOutput.hookEventName == "UserPromptSubmit"
+    and .systemMessage == .hookSpecificOutput.additionalContext) | .systemMessage' <<<"$out" 2>/dev/null || echo "not hook JSON: $out"
 }
 transcript 180 50000
 out="$(session_check a)"

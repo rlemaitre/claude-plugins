@@ -12,7 +12,15 @@ same() { if [[ "$2" == "$3" ]]; then pass "$1"; else fail "$1: expected [$2], go
 # A fake home: repos inside the workspace's projects, at the workspace's top, and elsewhere in the home.
 export HOME="$TMP/home"
 export CLAUDE_PLUGIN_DATA="$TMP/data"
-run() { (cd "$1" && CLAUDE_PLUGIN_ROOT="$ROOT/plugins/kaizen" bash "$HOOK" </dev/null 2>&1); }
+# The hook prints JSON: one message, shown to Raph (systemMessage) and added to Claude's context (additionalContext).
+# run prints that message, or "not hook JSON: <output>" when it is not that JSON.
+run() {
+  local out
+  out="$(cd "$1" && CLAUDE_PLUGIN_ROOT="$ROOT/plugins/kaizen" bash "$HOOK" </dev/null 2>&1)"
+  [[ -n "$out" ]] || return 0
+  jq -er 'select(.hookSpecificOutput.hookEventName == "SessionStart"
+    and .systemMessage == .hookSpecificOutput.additionalContext) | .systemMessage' <<<"$out" 2>/dev/null || echo "not hook JSON: $out"
+}
 make_repo() { mkdir -p "$1/src"; git -C "$1" init -q; }
 tasks() { # dir, done, open
   mkdir -p "$1"
