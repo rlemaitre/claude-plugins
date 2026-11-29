@@ -26,6 +26,15 @@ else
   else
     fail "the hook prints rules/core.md then rules/communication.md"
   fi
+  # Claude Code caps each hook's stdout at 10,000 characters and keeps only a 2,000-character preview above it.
+  while IFS= read -r cmd; do
+    chars="$(cd /tmp && CLAUDE_PLUGIN_ROOT="$PLUGIN" bash -c "$cmd" | LC_ALL=en_US.UTF-8 wc -m | tr -d " ")"
+    if (( chars < 10000 )); then
+      pass "a SessionStart hook prints under 10,000 characters ($chars)"
+    else
+      fail "a SessionStart hook prints under 10,000 characters ($chars)"
+    fi
+  done < <(jq -r '.hooks.SessionStart[].hooks[].command' "$PLUGIN/hooks/hooks.json")
   words="$(wc -w <<<"$out" | tr -d " ")"
   if (( words < 2500 )); then pass "the rules stay short ($words words)"; else fail "the rules stay short ($words words)"; fi
 fi
