@@ -106,4 +106,47 @@ else
   fail "core.md shows documents and images with kaizen's show tool"
 fi
 
+# The UserPromptSubmit hook reads the transcript: each assistant entry has a timestamp and a usage.
+check="$(jq -r '.hooks.UserPromptSubmit[0].hooks[0].command // empty' "$PLUGIN/hooks/hooks.json")"
+if [[ "$check" == *session-check.sh* ]]; then
+  pass "session-check.sh runs on UserPromptSubmit"
+else
+  fail "session-check.sh runs on UserPromptSubmit"
+fi
+work="$(mktemp -d)"
+transcript() { # minutes ago, context tokens
+  local ts
+  ts="$(jq -nr --argjson m "$1" '(now - $m * 60) | strftime("%Y-%m-%dT%H:%M:%S.000Z")')"
+  jq -nc --arg ts "$ts" --argjson t "$2" \
+    '{type: "assistant", timestamp: $ts, message: {usage: {input_tokens: 2, cache_read_input_tokens: ($t - 1002), cache_creation_input_tokens: 1000}}}' \
+    >"$work/t.jsonl"
+  echo '{"type":"user","timestamp":"2000-01-01T00:00:00.000Z"}' >>"$work/t.jsonl"
+}
+session_check() { # session id
+  jq -nc --arg t "$work/t.jsonl" --arg s "$1" '{transcript_path: $t, session_id: $s}' |
+    CLAUDE_PLUGIN_DATA="$work/data" bash "$PLUGIN/hooks/session-check.sh" 2>&1 || true
+}
+transcript 180 50000
+out="$(session_check a)"
+if [[ "$out" == "kaizen: 3 h since the last turn, the prompt cache has expired." ]]; then
+  pass "a 3 h gap warns that the cache has expired"
+else
+  fail "a 3 h gap warns that the cache has expired (got: $out)"
+fi
+transcript 10 50000
+out="$(session_check a)"
+if [[ -z "$out" ]]; then pass "a 10 min gap adds nothing"; else fail "a 10 min gap adds nothing (got: $out)"; fi
+transcript 1 212000
+out="$(session_check b)"
+if [[ "$out" == "kaizen: the context is at 212k tokens." ]]; then
+  pass "a 212k context warns"
+else
+  fail "a 212k context warns (got: $out)"
+fi
+out="$(session_check b)"
+if [[ -z "$out" ]]; then pass "the context warning comes once per session"; else fail "the context warning comes once per session (got: $out)"; fi
+out="$(jq -nc --arg t "$work/missing.jsonl" '{transcript_path: $t, session_id: "c"}' | bash "$PLUGIN/hooks/session-check.sh" 2>&1 || true)"
+if [[ -z "$out" ]]; then pass "a missing transcript adds nothing"; else fail "a missing transcript adds nothing (got: $out)"; fi
+rm -rf "$work"
+
 exit "$failures"
