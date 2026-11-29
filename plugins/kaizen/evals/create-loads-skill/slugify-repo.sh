@@ -1,0 +1,1 @@
+../fixtures/slugify-repo.sh
