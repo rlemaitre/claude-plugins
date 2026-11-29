@@ -104,7 +104,7 @@ function tabRow($: EngineInterface, e: RenderInput): RenderElement {
 
 // The Markdown files of the OpenSpec change the shown document belongs to: proposal, design, tasks and spec deltas.
 async function changeFiles($: EngineInterface, path: string): Promise<{ dir: string; files: string[] } | undefined> {
-  const dir = /^(.*\/openspec\/changes\/[^/]+)\//.exec(path)?.[1]
+  const dir = /^(.*\/openspec\/changes\/(?:archive\/)?[^/]+)\//.exec(path)?.[1]
   if (!dir) return undefined
   const ran = await $.process.run(['find', dir, '-name', '*.md'], { timeoutMs: 5_000 }).catch(() => undefined)
   const files = ran?.exitCode === 0 ? ran.stdout.split('\n').filter(Boolean).sort() : []

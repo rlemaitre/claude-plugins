@@ -169,6 +169,20 @@ test('a document of an OpenSpec change offers its sibling Markdown files', async
   await ui.unmount()
 })
 
+test('a document of an archived change lists only the files of that change', async ($, on) => {
+  const dir = '/repo/openspec/changes/archive/2026-11-28-0001-x'
+  files(on as never, { [`${dir}/design.md`]: '# Design' })
+  const runs: string[][] = []
+  on('process.run', (_, e) => {
+    runs.push([...e.argv])
+    return { value: { ...RAN, exitCode: 0, stdout: `${dir}/proposal.md\n${dir}/design.md\n` } }
+  })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(runs).toEqual([['find', dir, '-name', '*.md']])
+  await ui.unmount()
+})
+
 test('the files of a change take letter keys drawn before their names', async ($, on) => {
   const dir = '/repo/openspec/changes/0002-y'
   files(on as never, { [`${dir}/design.md`]: '# Design', [`${dir}/tasks.md`]: '# Tasks' })
