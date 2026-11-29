@@ -98,7 +98,7 @@ const LETTERS = [...'abcdefgijklmnpqstuvwxyz']
 
 export function lettered(i: number, label: string): { label: string; hotkey?: string } {
   const hotkey = LETTERS[i]
-  return hotkey ? { label: `${hotkey} ${label}`, hotkey } : { label }
+  return hotkey ? { label, hotkey } : { label }
 }
 
 export async function renderChanges($: EngineInterface, e: RenderInput): Promise<RenderElement[]> {

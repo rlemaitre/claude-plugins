@@ -77,21 +77,20 @@ function tabRow($: EngineInterface, e: RenderInput): RenderElement {
   return Box({
     flexDirection: 'row',
     columnGap: 3,
-    children: TABS.map(t => {
-      const label = `${t.hotkey} ${t.label}`
-      return Button({
+    children: TABS.map(t =>
+      Button({
         key: `tab-${t.id}`,
-        label,
+        label: t.label,
         hotkey: t.hotkey,
         plain: true,
         dimColor: tab !== t.id,
-        children: tab === t.id ? [Text({ bold: true, children: [label] })] : undefined,
+        children: tab === t.id ? [Text({ bold: true, children: [t.label] })] : undefined,
         onPress: () => {
           tab = t.id
           void $.ui.invalidate('ui.render')
         },
-      })
-    }),
+      }),
+    ),
   })
 }
 
@@ -143,7 +142,7 @@ async function docsTab($: EngineInterface, e: RenderInput, columns: number): Pro
 function actionsRow($: EngineInterface, e: RenderInput): RenderElement {
   const { Box, Button, Text } = $.ui.resolve(e)
   const action = (key: string, hotkey: string, label: string, onPress: () => void) =>
-    Button({ key, label: `${hotkey} ${label}`, hotkey, plain: true, dimColor: true, onPress })
+    Button({ key, label, hotkey, plain: true, dimColor: true, onPress })
   const out: RenderElement[] = []
   const path = docPath
   if (tab === 'docs' && history.length > 0) {

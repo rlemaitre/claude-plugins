@@ -190,7 +190,7 @@ test('the files of a change take letter keys drawn before their names', async ($
   await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const tasks = await ui.find({ type: 'Button', key: `file-${dir}/tasks.md` })
-  expect([tasks?.props.label, tasks?.props.hotkey]).toEqual(['b tasks.md', 'b'])
+  expect([tasks?.props.label, tasks?.props.hotkey]).toEqual(['tasks.md', 'b'])
   await ui.press({ key: `file-${dir}/tasks.md` })
   expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Tasks')
   await ui.unmount()
@@ -202,7 +202,7 @@ test('h goes back to the document shown before, then the back action goes away',
   await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/report.md' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const back = await ui.find({ type: 'Button', key: 'back' })
-  expect([back?.props.label, back?.props.hotkey]).toEqual(['h back', 'h'])
+  expect([back?.props.label, back?.props.hotkey]).toEqual(['back', 'h'])
   await ui.press({ key: 'back' })
   expect((await ui.find({ type: 'Markdown' }))?.props.text).toContain('# Plan')
   expect(await ui.find({ type: 'Button', key: 'back' })).toBeUndefined()
@@ -240,5 +240,24 @@ test('/kaizen show with a relative path resolves it from the session directory',
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect(await ui.find({ type: 'Text', text: `${dir}/design.md` })).toBeDefined()
   expect(await ui.find({ type: 'Button', key: `file-${dir}/tasks.md` })).toBeDefined()
+  await ui.unmount()
+})
+
+test('no button repeats its key in its label: the engine draws "key: label" itself', async ($, on) => {
+  const dir = '/repo/openspec/changes/0005-v'
+  files(on as never, { '/repo/plan.md': '# Plan', [`${dir}/design.md`]: '# Design', [`${dir}/tasks.md`]: '# Tasks' })
+  on('process.run', () => ({ value: { ...RAN, exitCode: 0, stdout: `${dir}/tasks.md\n${dir}/design.md\n` } }))
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/plan.md' })
+  await $.tool.call({ tool: 'mcp__kaizen__show', path: `${dir}/design.md` })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const repeated: string[] = []
+  for (const id of ['docs', 'changes', 'pr', 'issue']) {
+    await ui.press({ key: `tab-${id}` })
+    for (const b of await ui.findAll({ type: 'Button' })) {
+      const { label, hotkey } = b.props as { label?: string; hotkey?: string }
+      if (hotkey && label?.startsWith(`${hotkey} `)) repeated.push(label)
+    }
+  }
+  expect(repeated).toEqual([])
   await ui.unmount()
 })

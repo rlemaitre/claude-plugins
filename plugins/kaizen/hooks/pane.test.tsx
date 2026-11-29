@@ -85,9 +85,14 @@ test('the tab row labels each tab with its number and makes the open one bold', 
   const labels = await Promise.all(
     ['docs', 'changes', 'pr', 'issue'].map(async id => (await ui.find({ type: 'Button', key: `tab-${id}` }))?.props),
   )
-  expect(labels.map(p => p?.label)).toEqual(['1 Docs', '2 Changes', '3 PR', '4 Issue'])
-  expect(await ui.find({ type: 'Text', text: '1 Docs' })).toMatchObject({ props: { bold: true } })
-  expect(await ui.find({ type: 'Text', text: '2 Changes' })).toBeUndefined()
+  expect(labels.map(p => [p?.hotkey, p?.label])).toEqual([
+    ['1', 'Docs'],
+    ['2', 'Changes'],
+    ['3', 'PR'],
+    ['4', 'Issue'],
+  ])
+  expect(await ui.find({ type: 'Text', text: 'Docs' })).toMatchObject({ props: { bold: true } })
+  expect(await ui.find({ type: 'Text', text: 'Changes' })).toBeUndefined()
   await ui.unmount()
 })
 
@@ -112,7 +117,7 @@ test('PR and Issue show r refresh in the actions row', async ($, on) => {
   for (const id of ['pr', 'issue']) {
     await ui.press({ key: `tab-${id}` })
     const refresh = await ui.find({ type: 'Button', key: 'refresh' })
-    expect([refresh?.props.label, refresh?.props.hotkey]).toEqual(['r refresh', 'r'])
+    expect([refresh?.props.label, refresh?.props.hotkey]).toEqual(['refresh', 'r'])
   }
   await ui.press({ key: 'tab-changes' })
   expect(await ui.find({ type: 'Button', key: 'refresh' })).toBeUndefined()
@@ -125,6 +130,6 @@ test('a file kaizen cannot draw shows o open in the actions row', async ($, on) 
   await $.tool.call({ tool: 'mcp__kaizen__show', path: '/repo/report.pdf' })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const open = await ui.find({ type: 'Button', key: 'open-default' })
-  expect([open?.props.label, open?.props.hotkey]).toEqual(['o open', 'o'])
+  expect([open?.props.label, open?.props.hotkey]).toEqual(['open', 'o'])
   await ui.unmount()
 })
