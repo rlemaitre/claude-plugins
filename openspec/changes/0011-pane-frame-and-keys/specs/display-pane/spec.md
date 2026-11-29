@@ -9,8 +9,8 @@ tab's content.
 #### Scenario: The PR tab
 
 - **WHEN** Raph opens the PR tab
-- **THEN** the tab row reads `1 Docs  2 Changes  3 PR  4 Issue` with PR marked, the actions row reads `r refresh` and
-  `esc close`, and the PR follows under a rule line
+- **THEN** the tab row reads `1: Docs  2: Changes  3: PR  4: Issue` with PR marked, the actions row reads `r: refresh`
+  and `esc close`, and the PR follows under a rule line
 
 #### Scenario: A tab with no action
 
@@ -20,8 +20,8 @@ tab's content.
 ### Requirement: Keys for lists
 
 Each item of a list in the pane SHALL get a letter key, `a` to `z` in order without the action keys `h`, `o` and
-`r`, drawn before its label; pressing the letter SHALL choose the item. Items past the last letter SHALL have no key
-and stay pressable.
+`r`, drawn by the engine before its label; pressing the letter SHALL choose the item. Items past the last letter
+SHALL have no key and stay pressable.
 
 #### Scenario: The Changes tab
 

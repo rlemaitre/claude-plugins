@@ -19,20 +19,20 @@ in a live pane (`claude --plugin-dir plugins/kaizen`).
 
 ## Decisions
 
-- **Frame:** row 1 is the tabs, labelled `1 Docs`, `2 Changes`, `3 PR`, `4 Issue`; the open one is bold, the others
-  dim. Row 2 is the open tab's actions as dim Buttons labelled with their key (`h back`, `o open`, `r refresh`), with
+- **Frame:** row 1 is the tabs, drawn `1: Docs`, `2: Changes`, `3: PR`, `4: Issue`; the open one is bold, the others
+  dim. Row 2 is the open tab's actions as dim Buttons with their key (`h: back`, `o: open`, `r: refresh`), with
   `esc close` at its end; a tab with no action shows only `esc close`. Then a rule line (`─` across `bodyColumns`),
   then the body. The actions sit at the top, not in a footer: the pane body scrolls, so a footer under a long
   document would be out of sight.
 - **Letter keys:** a Button hotkey is one digit or one lowercase letter, and `1` to `4` are the tabs. List items take
   `a` to `z` in order, skipping the action keys `h`, `o` and `r`: 23 letters. Items past the 23rd have no key and stay
-  pressable. The key is drawn before the label (`a proposal.md`), because the engine does not draw hotkeys. The
+  pressable. The engine draws a plain Button's key before its label (`a: proposal.md`), so labels carry no key. The
   letters live in `changes.ts`, which `pane.ts` already imports; Changes numbers its files and commits across both
   lists.
 - **Back:** a session-long stack of shown paths in `pane.ts`. Showing another document (the `show` tool, `/kaizen
   show <file>`, a change-file press) pushes the one shown; `h` pops it. Showing the same path again pushes nothing.
   The `h back` action is drawn only when the stack is not empty.
-- **No new module:** the frame and the letters live in `pane.ts`, which already draws the tab row.
+- **No new module:** the frame lives in `pane.ts`, which already draws the tab row.
 
 ## Risks / Trade-offs
 
