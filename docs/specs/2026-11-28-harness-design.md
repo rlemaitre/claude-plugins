@@ -451,6 +451,12 @@ Built from scratch inside the harness; it replaces the productivity plugin's tas
      lists an edited file and the session's commit with their diffs; a PDF offers "Open with the default app". The run
      found that an open pane did not redraw when its content changed (fixed). Known gaps: a file a shell command edits
      and commits in the same call shows only under Commits; a `--plugin-dir` reload restarts the session clock.
+   - Verified 2026-11-29 on athena, kaizen 0.7.0 (change `0004-pr-issue-tabs`), driven through Rex in clones of two
+     of Raph's repos: the PR tab draws an open PR's title, state, link, description, its passing check and a review
+     with its verdict; the Issue tab finds a GitHub issue through a merged PR's closing reference, and a Linear issue
+     through a branch named after it; `/kaizen show issue funk-6` and a GitHub URL with a `#fragment` switch the issue;
+     `r` shows "Loading…", then the data; a branch without a PR says so. Known gap: HTML comments in a PR body draw as
+     text.
 2. Then the core behavior (section 4), then one workflow end to end (Fix is the smallest), then the others.
 3. Superpowers and the absorbed plugins stay installed until the harness covers what they did; each is removed in its
    own step.

@@ -34,7 +34,7 @@
 
 ## 5. This Mac
 
-- [ ] 5.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify: the PR tab shows a real PR with its
+- [x] 5.1 In a session started with `claude --plugin-dir plugins/kaizen`, verify: the PR tab shows a real PR with its
   checks and conversation; the Issue tab finds a GitHub issue through a PR's closing reference and a Linear issue
   through the branch; `/kaizen show issue <ref>` switches issue; `r` refreshes; a branch without a PR says so; record it
   in the design document's section 11
