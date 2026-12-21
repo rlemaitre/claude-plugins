@@ -2,7 +2,8 @@
 # Runs openspec against the project's OpenSpec root: the repo's openspec/ when it has one, else the project's own store
 # (02_notes/openspec/ beside the repo, named after the project folder, laid out by `openspec store setup` with its root
 # in an inner openspec/) through --store. --root prints that root. A worktree resolves to its main repo.
-# Exits 3 when the project has neither, so the caller can ask where the specs go.
+# Exits 3 when the project has neither, so the caller can ask where the specs go. `new change <id>` exits 2 unless <id>
+# is the one kaizen-change-id gives for its slug, so a change number is never reused or picked by hand.
 set -euo pipefail
 
 common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
@@ -22,6 +23,20 @@ fi
 
 if [[ "${1:-}" == --root ]]; then
   echo "$root"
-else
-  exec openspec "$@" ${store[@]+"${store[@]}"}
+  exit 0
 fi
+
+if [[ "${1:-}" == new && "${2:-}" == change ]]; then
+  id="${3:-}"
+  if [[ ! "$id" =~ ^[0-9]{4}-(.+)$ ]]; then
+    echo "kaizen-openspec: a change id is NNNN-<slug>, from kaizen-change-id <slug> (got: '$id')" >&2
+    exit 2
+  fi
+  expected="$(kaizen-change-id "${BASH_REMATCH[1]}")"
+  if [[ "$id" != "$expected" ]]; then
+    echo "kaizen-openspec: the next change id is $expected, from kaizen-change-id (got: $id)" >&2
+    exit 2
+  fi
+fi
+
+exec openspec "$@" ${store[@]+"${store[@]}"}
