@@ -13,7 +13,8 @@ same() { if [[ "$2" == "$3" ]]; then pass "$1"; else fail "$1: expected [$2], go
 mkdir -p "$TMP/fake"
 printf '%s\n' '#!/usr/bin/env bash' 'echo "openspec $*"' >"$TMP/fake/openspec"
 chmod +x "$TMP/fake/openspec"
-run() { (cd "$1" && shift && PATH="$TMP/fake:$PATH" "$BIN" "$@" 2>&1; echo "exit=$?"); }
+# kaizen-openspec finds kaizen-change-id beside it in bin/, as the plugin puts bin/ on PATH.
+run() { (cd "$1" && shift && PATH="$TMP/fake:$(dirname "$BIN"):$PATH" "$BIN" "$@" 2>&1; echo "exit=$?"); }
 
 # A project folder holding repo/ (a git repo) and, sometimes, 02_notes/openspec/.
 make_project() { mkdir -p "$TMP/$1/repo/src"; git -C "$TMP/$1/repo" init -q; }
@@ -43,5 +44,22 @@ make_project bare
 out="$(run "$TMP/bare/repo" list)"
 same "neither exits 3" "exit=3" "$(tail -1 <<<"$out")"
 if grep -q "no OpenSpec root" <<<"$out"; then pass "neither says why"; else fail "neither says why: $out"; fi
+
+# new change only takes the id kaizen-change-id would give.
+make_project ids; mkdir -p "$TMP/ids/repo/openspec/changes/archive/2026-12-09-0003-a" "$TMP/ids/repo/openspec/changes/0002-b"
+same "new change with the next id runs openspec" "openspec new change 0004-c
+exit=0" "$(run "$TMP/ids/repo" new change 0004-c)"
+
+out="$(run "$TMP/ids/repo" new change 0003-c)"
+same "new change with a number taken in the archive exits 2" "exit=2" "$(tail -1 <<<"$out")"
+if grep -q "0004-c" <<<"$out"; then pass "the refusal names the expected id"; else fail "the refusal names the expected id: $out"; fi
+if grep -q "^openspec" <<<"$out"; then fail "a refused id does not run openspec: $out"; else pass "a refused id does not run openspec"; fi
+
+out="$(run "$TMP/ids/repo" new change c)"
+same "new change with no number exits 2" "exit=2" "$(tail -1 <<<"$out")"
+if grep -q "^openspec" <<<"$out"; then fail "an id with no number does not run openspec: $out"; else pass "an id with no number does not run openspec"; fi
+
+same "other new commands are not checked" "openspec new spec 0001-x
+exit=0" "$(run "$TMP/ids/repo" new spec 0001-x)"
 
 exit "$failures"
